@@ -23,8 +23,6 @@
     .keys button{font-size:24px}.keys .op{font-size:28px}.keys .zero{padding-left:24px}
   }
   #dispWrap{flex:1}
-  #hideBtn{position:absolute;left:4px;top:4px;z-index:2;width:40px;height:40px;border:0;border-radius:50%;background:#333;color:#fff;font-size:19px;line-height:40px;padding:0;cursor:pointer;opacity:.85}
-  #hideBtn.on{background:#ff9f0a}
   #display{height:110px;display:flex;align-items:flex-end;justify-content:flex-end;font-size:72px;font-weight:300;padding:0 10px 6px;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
   .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
   .keys button{aspect-ratio:1;border:0;border-radius:999px;font-size:30px;color:#fff;background:#333;cursor:pointer;font-family:inherit;transition:filter .1s}
@@ -173,7 +171,7 @@
 <!-- Calculator (lock screen) -->
 <section id="calc" class="view on">
   <div class="calc-body">
-    <div id="dispWrap" style="position:relative;display:flex;flex-direction:column"><button id="hideBtn" aria-label="Hide what you type">👁</button><div id="display">0</div></div>
+    <div id="dispWrap" style="position:relative;display:flex;flex-direction:column"><div id="display">0</div></div>
     <div class="keys" id="keys">
       <button class="fn" data-k="ac">AC</button><button class="fn" data-k="neg">+/−</button><button class="fn" data-k="pct">%</button><button class="op" data-k="/">÷</button>
       <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button class="op" data-k="*">×</button>
@@ -189,6 +187,7 @@
   <div class="newsBanner">🎮 New games every day <span class="nbSep">·</span> <span class="nbSub">Request today, play tomorrow</span></div>
   <header>
     <div class="logo">ARCADE<span>VAULT</span></div>
+    <button class="lock" id="hubAdminBack" style="display:none">← Admin</button>
     <button class="lock" id="lockBtn">Lock</button>
   </header>
   <div class="sub">Pick a game.</div>
@@ -269,7 +268,7 @@
 /* =====================================================
    SETTINGS
    ===================================================== */
-const VERSION = "80";   // shown at the bottom of every screen; bump on every update
+const VERSION = "85";   // shown at the bottom of every screen; bump on every update
 
 // Game requests go to this form; the answers are collected by the form itself.
 const REQUEST_FORM_URL = "https://forms.gle/m2qGqXSPpsvo3iob7";
@@ -293,6 +292,7 @@ let capOpen = false, capPending = null;   // the robot check that pops up on =
 // ensureOwnCodes() below makes one for it automatically. The All Codes page (in the admin panel)
 // is built from this table, so every code, old or new, always appears there.
 const CODES_ENC = [
+  ["W0ZaBQ==", "NlIbW1cDPA=="],
   ["VEJcBQ==", "TVBMExABUQ=="],
   ["VUFYBA==", "TVBMExBPFB4PTVBMEw=="],
   ["W0BYCg==", "TVBME15UDR5DTQ=="],
@@ -1004,6 +1004,7 @@ const GAMES = [
   { id:"hush", name:"Hush House", tag:"Sneak out of a creepy house · hide from the Caretaker", icon:"🏚️", color:"linear-gradient(135deg,#2b2233,#6a5326)", mount:hushHouse },
   { id:"wagon", name:"Wobble Wagon", tag:"Wobbly car physics · 24 levels · 4 cars", icon:"🚙", color:"linear-gradient(135deg,#e8590c,#f59f00)", mount:wobbleWagon },
   { id:"picnic", name:"Picnic Patrol", tag:"Tower defence · shoo the bugs · 3 maps · 25 waves", icon:"🧺", color:"linear-gradient(135deg,#2f9e44,#d8f5a2)", mount:picnicPatrol },
+  { id:"whg", name:"World’s Hardest Game", tag:"Dodge the blue dots · grab the coins · 30 levels", icon:"🟥", color:"linear-gradient(135deg,#6f6ff0,#e9697f)", mount:worldsHardest },
   { id:"c_klondike", name:"Klondike Solitaire", tag:"The classic: build the suits from the Ace up", icon:"🃏", color:"linear-gradient(135deg,#1f8a55,#0f4d2c)", mount:stage=>cardGames().mount(stage,"klondike") },
   { id:"c_spider", name:"Spider Solitaire", tag:"Two packs, ten columns · 1, 2 or 4 suits", icon:"🕷️", color:"linear-gradient(135deg,#2b3a67,#0f1b3d)", mount:stage=>cardGames().mount(stage,"spider") },
   { id:"c_freecell", name:"FreeCell", tag:"Every card face up · four spare cells", icon:"🧊", color:"linear-gradient(135deg,#1a7f8a,#0c3f47)", mount:stage=>cardGames().mount(stage,"freecell") },
@@ -1045,15 +1046,9 @@ const $ = id => document.getElementById(id);
 const disp = $("display");
 let cur = "0", prev = null, op = null, fresh = true, typed = "", armed = false, lowA = null, lowOp = null;   // lowA/lowOp hold a waiting + or − while × or ÷ is worked out first
 
-// Hide button (👁): while it's on, the screen shows dots instead of what you type. Remembered on this device.
-let hideIn = true;   // the number hider is always on when the site opens (tap the eye to show numbers)
-function setHide(on){ hideIn = on; try{ localStorage.setItem("calc_hide", on?"1":"0"); }catch(e){} $("hideBtn").classList.toggle("on", on); $("hideBtn").textContent = on ? "🙈" : "👁"; show(cur); }
-$("hideBtn").addEventListener("click", e => { e.preventDefault(); setHide(!hideIn); });
-setHide(hideIn);
 function show(v){
   let s = String(v);
   if (s.length > 9 && !isNaN(+s)) s = String(+(+s).toPrecision(8));
-  if (hideIn && s!=="0") s = "•".repeat(Math.min(s.replace(/[^0-9]/g,"").length||1, 9));   // hidden mode: dots instead of numbers
   disp.textContent = s;
   disp.style.fontSize = s.length > 7 ? Math.max(34, 72 - (s.length-7)*8) + "px" : "72px";
 }
@@ -1193,7 +1188,7 @@ noZoom(window);
 new MutationObserver(list => { for (const m of list) for (const n of m.addedNodes) if (n.tagName === "IFRAME"){ n.addEventListener("load", () => noZoom(n.contentWindow)); noZoom(n.contentWindow); } })
   .observe(stageEl, {childList:true, subtree:true});       // games that run in their own frame get the same guards
 function unlock(access){ press("ac"); buildGrid(access); go("hub"); schoolGate(); }
-function lock(){ closeGame(); go("calc"); }
+function lock(){ closeGame(); setAdminBack(false); go("calc"); }
 
 /* ---- Members login (reached by the secret above) ----
    A private gate for THIS site only. The email and password are checked here on the device,
@@ -1230,14 +1225,39 @@ function sha256hex(str){ return sha256raw(unescape(encodeURIComponent(str))); } 
 // (Password is still "arcade2026".) To change it: run sha256hex("new password") in the console and paste it as passHash.
 const LOGIN = { emailHash: "20f2390104c533d0a31feff965f645b54db0776cd53d9f085dc32048ef307ab7", passHash: "ee6313251b5241794970fdeb8b4ce65e7c98cdd8dd5c44823fe45dc01d846885" };
 let codesReturn = "hub";
+let adminBack = false;
+function setAdminBack(on){ adminBack = on; const b = $("hubAdminBack"); if (b) b.style.display = on ? "" : "none"; }
 function cfgLoad(){ try { return Object.assign({reminder:true,captcha:true,announce:""}, JSON.parse(localStorage.getItem("arcadeCfg")||"{}")); } catch(e){ return {reminder:true,captcha:true,announce:""}; } }
 let adminCfg = cfgLoad();
 function cfgSave(){ try { localStorage.setItem("arcadeCfg", JSON.stringify(adminCfg)); } catch(e){} }
 function effPassHash(){ try { return localStorage.getItem("arcadePass") || LOGIN.passHash; } catch(e){ return LOGIN.passHash; } }
 function openSecret(){ $("loginEmail").value=""; $("loginPass").value=""; $("loginPass").type="password"; $("loginMsg").textContent=""; if (adminCfg.captcha){ $("loginRobot").style.display=""; mountCaptcha($("loginRobot"), null); } else { $("loginRobot").style.display="none"; $("loginRobot").dataset.ok="1"; } go("secret"); setTimeout(() => { try{ $("loginEmail").focus(); }catch(e){} }, 60); }
-function tryLogin(){
+// POST the one-time Turnstile token to our backend (/api/verify) to be checked with the SECRET key.
+// Returns true (verified), false (backend says it failed), or null (no backend reachable - e.g. plain
+// GitHub Pages or the in-app preview, where we fall back to the local-only check).
+async function verifyToken(token){
+  try {
+    const r = await fetch("/api/verify", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ token: token, action: "admin-login" }) });
+    if (!r.ok && r.status !== 403) return null;   // 404/405/etc -> the endpoint isn't deployed here
+    const d = await r.json().catch(() => null);
+    return d ? d.success === true : null;
+  } catch(e){ return null; }                       // network/CORS error -> treat as "no backend here"
+}
+function resetCaptcha(){ const h = $("loginRobot"); if (!h) return; h.dataset.ok = ""; h.dataset.token = "";
+  if (h._tsid != null && window.turnstile){ try { turnstile.reset(h._tsid); } catch(e){} } }
+async function tryLogin(){
   if (adminCfg.captcha && !$("loginRobot").dataset.ok){ $("loginMsg").textContent = "Please check the box to confirm you're not a robot."; return; }
   const em = $("loginEmail").value.trim().toLowerCase(), pw = $("loginPass").value;
+  if (adminCfg.captcha){                           // real server-side robot check when the backend exists
+    const token = turnstileToken();
+    if (token){
+      $("loginMsg").textContent = "Checking\u2026";
+      const ok = await verifyToken(token);
+      if (ok === false){ $("loginMsg").textContent = "Robot check failed \u2014 please try again."; resetCaptcha(); return; }
+      $("loginMsg").textContent = "";              // ok === null => no backend here, fall through to local check
+    }
+  }
   if (sha256hex(em) === LOGIN.emailHash && sha256hex(pw) === effPassHash()){ $("loginMsg").textContent = ""; buildAdmin(); go("member"); }
   else { $("loginMsg").textContent = "Wrong email or password."; const c = $("loginCard"); c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake"); }
 }
@@ -1255,7 +1275,7 @@ function buildAdmin(){
   const mk = (tag, cls, txt, par) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; if (par) par.appendChild(e); return e; };
   const tool = (icon, title, desc) => { const c = mk("div","atool",null,wrap); mk("div","aico",icon,c); const b = mk("div","abody",null,c); mk("div","atitle",title,b); if (desc) mk("div","adesc",desc,b); return mk("div","actl",null,b); };
   const btn = (par, txt, cls, fn) => { const b = mk("button","abtn"+(cls?" "+cls:""),txt,par); b.onclick = fn; return b; };
-  btn(tool("\u{1F3AE}","Open the arcade","Jump to the games with everything unlocked."), "Open the games", "go", () => unlock("all"));
+  btn(tool("\u{1F3AE}","Open the arcade","Jump to the games with everything unlocked."), "Open the games", "go", () => { setAdminBack(true); unlock("all"); });
   btn(tool("\u{1F511}","All codes","Every game's unlock code."), "View all codes", "", () => { codesReturn = "member"; showCodes(); });
   { const c = tool("\u{1F4EC}","Game requests","See what your friends have asked for."); const a = mk("a","abtn","View requests",c); a.href = REQUEST_SHEET_URL; a.target = "_blank"; a.rel = "noopener"; a.style.textDecoration = "none"; }
   btn(tool("\u{1F4C4}","HTML Maker","Paste HTML and preview it."), "Open HTML Maker", "", () => { const mm = document.getElementById("mkMsg"); if (mm) mm.textContent = ""; go("maker"); });
@@ -1271,12 +1291,18 @@ function buildAdmin(){
     mk("div","ainfo",null,c).innerHTML = "Version " + VERSION + "<br>" + GAMES.length + " games · " + Object.keys(CODES).length + " codes<br>" + now.toLocaleString() + "<br>School hours right now: " + (isSchoolNow()?"yes":"no") + "<br>Saved data: about " + used + " characters"; }
 }
 
-/* ---- "I'm not a robot" check ---- */
-/* Cloudflare Turnstile sitekey. "1x00000000000000000000AA" is Cloudflare's TEST key (always passes) so it
-   works right away. Get your own free sitekey at https://dash.cloudflare.com/?to=/:account/turnstile and
-   paste it here; register your site's address (e.g. yourname.github.io) when you make it. */
+/* ---- "I'm not a robot" check (Cloudflare Turnstile) ---- */
+/* Real sitekey below. The site's address (e.g. yourname.github.io, with no https:// and no trailing "/")
+   must be listed on the Turnstile dashboard, or the widget errors out and the plain backup box shows instead.
+   On success the widget hands back a one-time token (captured in the callback -> turnstileToken()). Fully
+   confirming that token means POSTing it with your SECRET key to Cloudflare's /siteverify from a backend.
+   A plain GitHub Pages site has no backend, so that final server-side check can't run here; every browser-side
+   step is wired up and the token is ready if a backend (e.g. a Cloudflare Pages Function) is ever added. */
 const TURNSTILE_SITEKEY = "0x4AAAAAAGm7Dnzw7xgGmir_";
 function turnstileReady(){ return !!(window.turnstile && window.__tsReady && TURNSTILE_SITEKEY); }
+function turnstileToken(){ const h = $("loginRobot"); return (h && h.dataset.token) || ""; }
+// Tokens are single-use. We mount a fresh widget each time the sign-in screen opens (openSecret), so
+// every visit gets its own token; if a backend is added, reset the widget after it consumes one.
 function mountCaptcha(host, onPass){
   if (!host) return;
   if (host._tsid != null && window.turnstile){ try { turnstile.remove(host._tsid); } catch(e){} }
@@ -1295,10 +1321,10 @@ function mountCaptcha(host, onPass){
   };
   if (turnstileReady()){                                        // the real Cloudflare widget
     try {
-      host._tsid = turnstile.render(host, { sitekey: TURNSTILE_SITEKEY, theme: "light", action: host.id,
-        callback: () => { host.dataset.ok = "1"; if (onPass) onPass(); },
-        "expired-callback": () => { host.dataset.ok = ""; },
-        "error-callback": () => { host.dataset.ok = ""; fallback(); } });   // wrong domain / load error -> don't get stuck
+      host._tsid = turnstile.render(host, { sitekey: TURNSTILE_SITEKEY, theme: "light", action: "admin-login",
+        callback: (token) => { host.dataset.ok = "1"; host.dataset.token = token || ""; if (onPass) onPass(); },
+        "expired-callback": () => { host.dataset.ok = ""; host.dataset.token = ""; },
+        "error-callback": () => { host.dataset.ok = ""; host.dataset.token = ""; fallback(); } });   // wrong domain / load error -> don't get stuck
       return;
     } catch(e){ host._tsid = null; host.innerHTML = ""; }
   }
@@ -1344,6 +1370,7 @@ function closeFolder(){
 document.addEventListener("keydown", e => { if (e.key==="Escape" && hubFolder && $("hub").classList.contains("on")) closeFolder(); });   // Esc: out of the game first, then out of the folder
 $("codesBack").onclick = () => go(codesReturn || "hub");
 $("lockBtn").onclick = lock;
+$("hubAdminBack").onclick = () => { setAdminBack(false); go("member"); };
 $("backBtn").onclick = () => { closeGame(); go("hub"); };
 document.addEventListener("keydown", e => { if (e.key==="Escape" && $("player").classList.contains("on")){ closeGame(); go("hub"); } });
 
@@ -2698,6 +2725,347 @@ function snakeSprint(stage){
   raf=requestAnimationFrame(frame);
   return ()=>{ alive=false; cancelAnimationFrame(raf); window.removeEventListener("resize",resize); window.removeEventListener("keydown",kd); cv.remove(); };
 }
+
+/* =====================================================
+   GAME: World's Hardest Game — red square, dodge the blue dots,
+   grab every yellow coin, reach the green. 30 levels (30 = impossible).
+   Keyboard (arrows / WASD) + touch (drag anywhere to steer). Landscape.
+   ===================================================== */
+function worldsHardest(stage){
+  const cv=document.createElement("canvas"); stage.appendChild(cv);
+  const ctx=cv.getContext("2d");
+
+  // ---- enemy helpers (coords in CELL units, cell-centred floats) ----
+  const tri=u=>{ u=((u%2)+2)%2; return u<1?u:2-u; };            // 0..1 ping-pong, period 2
+  const HM=(y,x0,x1,sp,ph)=>({m:"h",y:y,x0:x0,x1:x1,sp:sp,ph:ph||0});
+  const VM=(x,y0,y1,sp,ph)=>({m:"v",x:x,y0:y0,y1:y1,sp:sp,ph:ph||0});
+  const OB=(cx,cy,r,sp,ph)=>({m:"o",cx:cx,cy:cy,r:r,sp:sp,ph:ph||0});
+  const rowH=(y,x0,x1,n,sp)=>{ const a=[]; for(let i=0;i<n;i++) a.push(HM(y,x0,x1,sp,(i/n)*2)); return a; };
+  const colV=(x,y0,y1,n,sp)=>{ const a=[]; for(let i=0;i<n;i++) a.push(VM(x,y0,y1,sp,(i/n)*2)); return a; };
+  const ringO=(cx,cy,r,n,sp,p0)=>{ const a=[]; for(let i=0;i<n;i++) a.push(OB(cx,cy,r,sp,(p0||0)+(i/n)*Math.PI*2)); return a; };
+  const radial=(cx,cy,n,step,sp,a0)=>{ const a=[]; for(let i=0;i<n;i++) a.push(OB(cx,cy,step*(i+1),sp,a0||0)); return a; };  // a spinning line out from the centre
+  const cross=(cx,cy,n,step,sp)=>radial(cx,cy,n,step,sp,0).concat(radial(cx,cy,n,step,sp,Math.PI));
+  const plus=(cx,cy,n,step,sp)=>cross(cx,cy,n,step,sp).concat(radial(cx,cy,n,step,sp,Math.PI/2)).concat(radial(cx,cy,n,step,sp,-Math.PI/2));
+
+  // ---- map helpers ----
+  function arena(C,R){ const m=[]; for(let y=0;y<R;y++){ let row=""; for(let x=0;x<C;x++){
+    if(x===0||y===0||x===C-1||y===R-1) row+="#"; else if(x<=2) row+="S"; else if(x>=C-3) row+="E"; else row+="."; } m.push(row); } return m; }
+  function stamp(m,x,y,ch){ m[y]=m[y].substring(0,x)+ch+m[y].substring(x+1); }
+  function coinsAt(m,pts){ pts.forEach(p=>stamp(m,p[0],p[1],"o")); return m; }
+
+  // ---- the 30 levels ----
+  function build(){
+    const Lv=[];
+    const L=(map,dots,note)=>{ const w=Math.max.apply(null,map.map(r=>r.length));
+      const mm=map.map(r=>r.length<w? r+"#".repeat(w-r.length): r); Lv.push({map:mm,dots:dots,note:note||""}); };
+
+    // 1 — gentle intro: two rows of dots sliding across
+    L(arena(22,12), [].concat(rowH(4.5,4,17,4,.5), rowH(7.5,4,17,4,.5).map(d=>(d.ph=(d.ph+1)%2,d))) );
+
+    // 2 — wider, three rows, offset
+    L(arena(24,12), [].concat(rowH(3.5,4,19,5,.55), rowH(6,4,19,5,.55), rowH(8.5,4,19,5,.55)).map((d,i)=>(d.ph=(d.ph+(i%3)*0.6)%2,d)),
+      "");
+
+    // 3 — the ring: dots circle a safe centre, grab the coin
+    (function(){ const m=arena(17,13); coinsAt(m,[[8,6]]); L(m, ringO(8.5,6.5,4.1,10,.9), ""); })();
+
+    // 4 — the cross: a spinning plus of dots, four coins in the arms
+    (function(){ const m=arena(21,13); coinsAt(m,[[5,2],[5,10],[15,2],[15,10]]);
+      L(m, plus(10.5,6.5,3,1.35,1.3), "That one was easy."); })();
+
+    // 5 — the spiral: patrol the corridors
+    L([
+      "######################",
+      "#SS................EE#",
+      "#SS.############...EE#",
+      "#SS.#..........#...EE#",
+      "#...#.########.#....o#",
+      "#...#.#......#.#.....#",
+      "#.o.#.#.####.#.#.....#",
+      "#...#.#....#.#.#.....#",
+      "#...#.######.#.#.....#",
+      "#...#........#.#.....#",
+      "#...##########.#.....#",
+      "#.............#......#",
+      "######################"
+    ], [].concat(
+      rowH(1.5,4,17,4,.7), colV(13.5,3,11,3,.8), rowH(11.5,2,12,3,.75), colV(5.5,4,10,2,.9)
+    ), "This one is easier than your mother.");
+
+    // 6 — vertical gauntlet: columns of dots coming down
+    L(arena(22,12), [].concat(
+      colV(6.5,1,10,4,.9), colV(9.5,1,10,4,.9), colV(12.5,1,10,4,.9), colV(15.5,1,10,4,.9)
+    ).map((d,i)=>(d.ph=(d.ph+(i%4)*0.5)%2,d)));
+
+    // 7 — orbit field: four little whirlpools
+    (function(){ const m=arena(22,12); coinsAt(m,[[7,6],[14,6]]);
+      L(m, [].concat(ringO(6.5,3.5,1.7,4,1.4), ringO(15.5,3.5,1.7,4,-1.4), ringO(6.5,8.5,1.7,4,-1.4), ringO(15.5,8.5,1.7,4,1.4))); })();
+
+    // 8 — zigzag diagonals
+    L(arena(24,12), [].concat(
+      rowH(2.5,4,19,3,.8), rowH(5.5,4,19,3,.8).map(d=>(d.ph=(d.ph+0.8)%2,d)),
+      rowH(8.5,4,19,3,.8).map(d=>(d.ph=(d.ph+1.4)%2,d)), colV(12.5,1,10,3,.9)));
+
+    // 9 — the sweep: dense single rows, tight timing
+    L(arena(24,11), [].concat(rowH(2.5,4,19,6,.7), rowH(5.5,4,19,6,.7).map(d=>(d.ph=(d.ph+1)%2,d)), rowH(8,4,19,6,.7)));
+
+    // 10 — the H-block
+    (function(){ const m=[
+      "######################",
+      "#SSS####........####EE#",
+      "#SSS####........####EE#",
+      "#SSS............####EE#",
+      "#SSS####........####EE#",
+      "#...####........####..#",
+      "#...............#....o#",
+      "#......................#".slice(0,22),
+      "######################",
+    ]; // normalise widths
+      const w=Math.max.apply(null,m.map(r=>r.length)); const mm=m.map(r=>r+"#".repeat(w-r.length));
+      coinsAt(mm,[[20,6]]);
+      L(mm, [].concat(rowH(2.5,5,16,4,.9), colV(10.5,1,6,3,1), rowH(6,2,19,4,.8))); })();
+
+    // 11 — the rotating X with coins in the corners
+    (function(){ const m=arena(21,13); coinsAt(m,[[2,2],[18,2],[2,10],[18,10],[10,6]]);
+      L(m, cross(10.5,6.5,4,1.25,1.5).concat(ringO(10.5,6.5,5.5,6,-.8)), "Just give up... it keeps getting harder."); })();
+
+    // 12 — the dot maze: a thin path through a storm
+    L([
+      "########################",
+      "#SSS..#..............#.o#",
+      "#SSS#.#.############.#..#",
+      "#SSS#.#.#..........#.#..#",
+      "#...#.#.#.########.#.#..#",
+      "#.#.#.#.#.#......#.#.#..#",
+      "#.#...#...#.o....#...#..#",
+      "#.###########.####.###.#",
+      "#.....................EE#".slice(0,24),
+      "########################"
+    ].map(r=>r.length<24?r+"#".repeat(24-r.length):r.slice(0,24)),
+      [].concat(rowH(1.5,7,19,3,.8), colV(6.5,2,8,3,.9), rowH(8.5,2,22,5,.7), colV(18.5,2,8,2,.8)),
+      "I hope you're not in a hurry.");
+
+    // helper for the many escalating dodge levels 13-28
+    const dodge=(C,R,rows,cols,sp,coins)=>{ const m=arena(C,R); if(coins) coinsAt(m,coins);
+      let d=[]; rows.forEach((y,i)=>{ d=d.concat(rowH(y,4,C-4,cols,sp).map(e=>(e.ph=(e.ph+i*0.7)%2,e))); });
+      return {m:m,d:d}; };
+
+    // 13
+    { const o=dodge(24,12,[2.5,4.5,6.5,8.5],6,.75,[[4,5],[19,6]]); L(o.m,o.d); }
+    // 14 — add verticals
+    { const o=dodge(24,12,[3,6,9],7,.8); L(o.m, o.d.concat(colV(8.5,1,10,3,1), colV(15.5,1,10,3,1))); }
+    // 15 — orbit lane mix
+    (function(){ const m=arena(24,12); coinsAt(m,[[12,2],[12,9]]);
+      L(m, [].concat(rowH(5.5,4,19,6,.8), ringO(8.5,5.5,2.2,5,1.4), ringO(15.5,5.5,2.2,5,-1.4))); })();
+    // 16 — twin spinning crosses
+    (function(){ const m=arena(26,13); coinsAt(m,[[6,6],[19,6]]);
+      L(m, cross(7.5,6.5,4,1.1,1.6).concat(cross(18.5,6.5,4,1.1,-1.6), rowH(6.5,11,15,2,.9))); })();
+    // 17 — pillars
+    L(arena(26,12), [].concat(colV(6.5,1,10,4,1), colV(10.5,1,10,4,1), colV(14.5,1,10,4,1), colV(18.5,1,10,4,1),
+      rowH(5.5,4,21,4,.6)).map((d,i)=>(d.ph=(d.ph+(i%5)*0.4)%2,d)));
+    // 18 — the grid
+    { const m=arena(24,13); let d=[]; for(let gy=0;gy<4;gy++) d=d.concat(rowH(2.5+gy*2.5,4,19,5,.7).map(e=>(e.ph=(e.ph+gy)%2,e))); L(m,d); }
+    // 19 — ring road
+    (function(){ const m=arena(24,13); coinsAt(m,[[12,6]]);
+      L(m, ringO(12.5,6.5,5.2,12,.9).concat(ringO(12.5,6.5,2.6,6,-1.2))); })();
+    // 20 — tight sweep + verticals
+    { const o=dodge(26,12,[2.5,5,7.5,9.5],8,.85); L(o.m, o.d.concat(colV(12.5,1,10,4,1.1))); }
+    // 21 — diagonal rain
+    (function(){ const m=arena(26,13); let d=[]; for(let i=0;i<6;i++) d=d.concat(rowH(2+i*1.7,4,21,4,.8).map(e=>(e.ph=(e.ph+i*0.5)%2,e))); L(m,d); })();
+    // 22 — four whirlpools + coins
+    (function(){ const m=arena(26,13); coinsAt(m,[[6,3],[19,3],[6,9],[19,9]]);
+      L(m, [].concat(ringO(7.5,4,2.2,5,1.5), ringO(18.5,4,2.2,5,-1.5), ringO(7.5,9,2.2,5,-1.5), ringO(18.5,9,2.2,5,1.5), rowH(6.5,10,16,3,.9))); })();
+    // 23 — the comb
+    L(arena(26,12), [].concat(colV(5.5,1,7,3,1.1), colV(8.5,4,10,3,1.1), colV(11.5,1,7,3,1.1), colV(14.5,4,10,3,1.1),
+      colV(17.5,1,7,3,1.1), colV(20.5,4,10,3,1.1), rowH(5.5,4,21,4,.7)));
+    // 24 — spinning plus storm
+    (function(){ const m=arena(24,13); coinsAt(m,[[4,6],[19,6]]);
+      L(m, plus(12.5,6.5,4,1.2,1.7).concat(rowH(2.5,4,19,4,.9), rowH(10.5,4,19,4,.9))); })();
+    // 25 — gauntlet of rows (fast)
+    { const o=dodge(28,12,[2.5,4.5,6.5,8.5],9,.95,[[14,2],[14,9]]); L(o.m,o.d); }
+    // 26 — maze + patrols
+    (function(){ const m=arena(26,11);
+      [[7,2,6],[11,2,4],[15,4,6],[19,2,6]].forEach(w=>{ for(let yy=0;yy<w[2];yy++) stamp(m,w[0],w[1]+yy,"#"); });
+      coinsAt(m,[[5,5],[20,8]]);
+      L(m, [].concat(rowH(2.5,4,21,5,.9), colV(13.5,1,9,4,1), rowH(8.5,4,21,5,.8))); })();
+    // 27 — double rings + cross
+    (function(){ const m=arena(26,13); coinsAt(m,[[13,2],[13,10],[6,6],[20,6]]);
+      L(m, [].concat(ringO(13,6.5,5.5,12,.85), cross(13,6.5,3,1.2,-1.6), rowH(6.5,3,23,4,.7))); })();
+    // 28 — the wall sweeps (very tight)
+    { const o=dodge(28,13,[2,4,6,8,10],10,1.05); L(o.m, o.d.concat(colV(14.5,1,11,5,1.2))); }
+    // 29 — the zigzag channel (W-shape)
+    L([
+      "##############################",
+      "#SS#......#......#......#....EE#",
+      "#SS#.####.#.####.#.####.#.####.#".slice(0,30),
+      "#SS#.#..#.#.#..#.#.#..#.#.#..#.#".slice(0,30),
+      "#..#.#..#.#.#..#.#.#..#.#.#..#.#".slice(0,30),
+      "#..#.#..###.#..###.#..###.#..#.#".slice(0,30),
+      "#..#.#......#......#......#....#".slice(0,30),
+      "#..###############################".slice(0,30),
+      "##############################"
+    ].map(r=>r.length<30?r+"#".repeat(30-r.length):r.slice(0,30)),
+      [].concat(colV(6.5,1,7,2,1), colV(11.5,1,7,2,1), colV(16.5,1,7,2,1), colV(21.5,1,7,2,1), rowH(6.5,2,27,6,.9)),
+      "");
+
+    // 30 — IMPOSSIBLE: a wall of dots
+    (function(){ const m=arena(26,13); let d=[];
+      for(let y=1.5;y<12;y+=1.3) d=d.concat(rowH(y,3,22,8,.9+Math.random()*0.5).map(e=>(e.ph=(e.ph+Math.random()*2)%2,e)));
+      d=d.concat(colV(8.5,1,11,5,1.2), colV(13.5,1,11,5,1.3), colV(18.5,1,11,5,1.2));
+      L(m, d, "The following level is impossible."); })();
+
+    return Lv;
+  }
+  const LEVELS=build();
+
+  // ---- geometry / state ----
+  let W=0,H=0,sc=1,ox=0,oy=0,CELL=30,COLS=0,ROWS=0,TOP=30;
+  let raf=0,last=0,alive=true,t=0,mode="ready",flash=0,cleared=0,won=false;
+  let li=0, map=null, coins=[], px=0, py=0, deaths=0;
+  const PSZ=0.64, DOTR=0.42, HIT=0.33;
+  try{ deaths=+localStorage.getItem("whg_deaths")||0; }catch(e){}
+  try{ const sv=+localStorage.getItem("whg_level"); if(sv>=1&&sv<=30) li=sv-1; }catch(e){}
+
+  function at(cx,cy){ if(cy<0||cy>=ROWS||cx<0||cx>=COLS) return "#"; return map[cy][cx]; }
+  const floorCh=c=>c==="."||c==="S"||c==="E"||c==="o";
+  function solidAt(x,y){ return !floorCh(at(Math.floor(x),Math.floor(y))); }   // x,y in cell units
+  function blocked(cx,cy){ const h=PSZ/2; return solidAt(cx-h,cy-h)||solidAt(cx+h,cy-h)||solidAt(cx-h,cy+h)||solidAt(cx+h,cy+h); }
+  function startCell(){ for(let y=0;y<ROWS;y++) for(let x=0;x<COLS;x++) if(map[y][x]==="S") return [x+0.5,y+0.5]; return [1.5,1.5]; }
+
+  function load(i){
+    li=i; const Lraw=LEVELS[i]; map=Lraw.map.slice(); ROWS=map.length; COLS=map[0].length;
+    coins=[]; for(let y=0;y<ROWS;y++) for(let x=0;x<COLS;x++) if(map[y][x]==="o") coins.push({x:x+0.5,y:y+0.5,got:false});
+    const s=startCell(); px=s[0]; py=s[1]; mode="ready"; flash=0;
+    try{ localStorage.setItem("whg_level",i+1); }catch(e){}
+    resize();
+  }
+  function respawn(){ const s=startCell(); px=s[0]; py=s[1]; }
+
+  function dotPos(e){
+    if(e.m==="h") return [e.x0+(e.x1-e.x0)*tri(t*e.sp+e.ph), e.y];
+    if(e.m==="v") return [e.x, e.y0+(e.y1-e.y0)*tri(t*e.sp+e.ph)];
+    return [e.cx+Math.cos(t*e.sp+e.ph)*e.r, e.cy+Math.sin(t*e.sp+e.ph)*e.r];
+  }
+
+  function resize(){
+    const r=stage.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2);
+    W=r.width; H=r.height; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    const PW=COLS, PH=ROWS;                    // in cells
+    sc=Math.min(W/PW, (H-0)/ (PH + TOP/ (H/ (PH)) ));   // rough; refined below
+    // simpler: fit cells to area leaving a top bar
+    CELL=Math.min(W/COLS, (H-28)/ROWS);
+    TOP=Math.min(28, CELL*0.9);
+    const bw=COLS*CELL, bh=ROWS*CELL+TOP;
+    ox=(W-bw)/2; oy=(H-bh)/2; if(oy<0) oy=0;
+  }
+
+  // ---- input ----
+  const keys={};
+  function kd(e){ if(/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||"")) return;
+    const k=(e.key||"").toLowerCase();
+    if(["arrowleft","arrowright","arrowup","arrowdown","a","d","w","s"," "].indexOf(k)>=0) e.preventDefault();
+    if(k===" "||k==="enter"){ if(won){ won=false; load(0);} else if(mode==="ready") mode="play"; else if(mode==="dead") mode="play"; return; }
+    keys[k]=true; if(mode==="ready") mode="play";
+  }
+  function ku(e){ keys[(e.key||"").toLowerCase()]=false; }
+  const pt=e=>{ const r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left-ox)/CELL, y:(e.clientY-r.top-oy-TOP)/CELL}; };
+  let joy=null, jdir={x:0,y:0};
+  function pdown(e){ e.preventDefault(); if(won){ won=false; load(0); return; } joy=pt(e); jdir={x:0,y:0}; if(mode==="ready") mode="play"; }
+  function pmove(e){ if(!joy) return; const p=pt(e), dx=p.x-joy.x, dy=p.y-joy.y, L=Math.hypot(dx,dy);
+    if(L<0.25){ jdir={x:0,y:0}; return; } jdir={x:dx/Math.max(L,1.2), y:dy/Math.max(L,1.2)}; }
+  function pup(){ joy=null; jdir={x:0,y:0}; }
+
+  function step(dt){
+    if(mode!=="play") return;
+    let mx=0,my=0;
+    if(keys["arrowleft"]||keys["a"]) mx-=1; if(keys["arrowright"]||keys["d"]) mx+=1;
+    if(keys["arrowup"]||keys["w"]) my-=1; if(keys["arrowdown"]||keys["s"]) my+=1;
+    mx+=jdir.x; my+=jdir.y;
+    const L=Math.hypot(mx,my); if(L>1){ mx/=L; my/=L; }
+    const SPD=6.4;                                   // cells per second
+    let nx=px+mx*SPD*dt; if(!blocked(nx,py)) px=nx;
+    let ny=py+my*SPD*dt; if(!blocked(px,ny)) py=ny;
+    // coins
+    coins.forEach(c=>{ if(!c.got && Math.hypot(c.x-px,c.y-py)<0.6) c.got=true; });
+    // death
+    const dots=LEVELS[li].dots;
+    for(let i=0;i<dots.length;i++){ const p=dotPos(dots[i]); if(Math.hypot(p[0]-px,p[1]-py) < DOTR+HIT){ die(); return; } }
+    // win
+    if(at(Math.floor(px),Math.floor(py))==="E" && coins.every(c=>c.got)){
+      cleared=1.0; if(li>=LEVELS.length-1){ won=true; mode="won"; }
+      else { li++; load(li); mode="play"; }
+    }
+  }
+  function die(){ deaths++; try{ localStorage.setItem("whg_deaths",deaths); }catch(e){} flash=1; respawn(); }
+
+  // ---- draw ----
+  function draw(){
+    ctx.fillStyle="#9aa0ec"; ctx.fillRect(0,0,W,H);       // the classic lilac border
+    ctx.save(); ctx.translate(ox,oy);
+    // top bar
+    ctx.fillStyle="#2b2d5f"; ctx.fillRect(0,0,COLS*CELL,TOP);
+    ctx.fillStyle="#fff"; ctx.textBaseline="middle"; ctx.font="700 "+Math.round(TOP*0.52)+"px system-ui,sans-serif";
+    ctx.textAlign="left"; ctx.fillText("Level "+(li+1)+" / 30", 8, TOP/2);
+    ctx.textAlign="right"; ctx.fillText("Deaths: "+deaths, COLS*CELL-8, TOP/2);
+    ctx.translate(0,TOP);
+    // cells
+    for(let y=0;y<ROWS;y++) for(let x=0;x<COLS;x++){ const c=map[y][x];
+      if(c==="#") continue;
+      if(c==="S"||c==="E"){ ctx.fillStyle="#b7f0b0"; ctx.fillRect(x*CELL,y*CELL,CELL,CELL); }
+      else { ctx.fillStyle=((x+y)&1)?"#ededed":"#ffffff"; ctx.fillRect(x*CELL,y*CELL,CELL,CELL); }
+    }
+    // thin border around play cells
+    ctx.strokeStyle="#111"; ctx.lineWidth=Math.max(1.5,CELL*0.06);
+    for(let y=0;y<ROWS;y++) for(let x=0;x<COLS;x++){ if(map[y][x]!=="#") continue; }
+    // coins
+    coins.forEach(c=>{ if(c.got) return; const cx=c.x*CELL, cy=c.y*CELL, r=CELL*0.3;
+      ctx.fillStyle="#ffd21e"; ctx.strokeStyle="#9a7b00"; ctx.lineWidth=Math.max(1,CELL*0.05);
+      ctx.beginPath(); ctx.arc(cx,cy,r,0,7); ctx.fill(); ctx.stroke(); });
+    // player
+    const ph=PSZ*CELL; ctx.fillStyle="#e4002b"; ctx.strokeStyle="#111"; ctx.lineWidth=Math.max(1.5,CELL*0.07);
+    ctx.fillRect(px*CELL-ph/2, py*CELL-ph/2, ph, ph); ctx.strokeRect(px*CELL-ph/2, py*CELL-ph/2, ph, ph);
+    // dots
+    const dots=LEVELS[li].dots;
+    for(let i=0;i<dots.length;i++){ const p=dotPos(dots[i]), dx=p[0]*CELL, dy=p[1]*CELL, r=DOTR*CELL;
+      ctx.fillStyle="#17179c"; ctx.beginPath(); ctx.arc(dx,dy,r,0,7); ctx.fill();
+      ctx.fillStyle="rgba(255,255,255,.35)"; ctx.beginPath(); ctx.arc(dx-r*0.3,dy-r*0.3,r*0.32,0,7); ctx.fill();
+    }
+    ctx.restore();
+    // overlays
+    ctx.textAlign="center"; ctx.textBaseline="middle";
+    const cx=W/2;
+    if(mode==="ready"){
+      const note=LEVELS[li].note;
+      ctx.fillStyle="rgba(20,22,50,.80)"; const bh=note?92:64, by=H*0.5-bh/2; ctx.fillRect(cx-230,by,460,bh);
+      ctx.fillStyle="#fff"; ctx.font="700 20px system-ui,sans-serif";
+      ctx.fillText(note|| ("Level "+(li+1)), cx, by+ (note?30:24));
+      ctx.font="15px system-ui,sans-serif"; ctx.fillStyle="#cbd2ff";
+      ctx.fillText("Arrow keys / WASD, or drag, to move — press to start", cx, by+bh-22);
+    }
+    if(flash>0){ ctx.fillStyle="rgba(228,0,43,"+(flash*0.45)+")"; ctx.fillRect(0,0,W,H); }
+    if(won){
+      ctx.fillStyle="rgba(10,12,30,.86)"; ctx.fillRect(0,0,W,H);
+      ctx.fillStyle="#b7f0b0"; ctx.font="800 34px system-ui,sans-serif"; ctx.fillText("You finished!", cx, H*0.42);
+      ctx.fillStyle="#fff"; ctx.font="18px system-ui,sans-serif"; ctx.fillText("Total deaths: "+deaths, cx, H*0.52);
+      ctx.fillStyle="#cbd2ff"; ctx.font="15px system-ui,sans-serif"; ctx.fillText("Tap or press Space to play again", cx, H*0.60);
+    }
+    ctx.textBaseline="alphabetic";
+  }
+
+  function frame(ts){ if(!alive) return; const dt=Math.min(.033,(ts-last)/1000||0); last=ts;
+    if(mode==="play") t+=dt; step(dt); if(flash>0) flash=Math.max(0,flash-dt*2.2); if(cleared>0) cleared=Math.max(0,cleared-dt);
+    draw(); raf=requestAnimationFrame(frame); }
+
+  load(li); resize();
+  window.addEventListener("resize",resize); window.addEventListener("keydown",kd); window.addEventListener("keyup",ku);
+  cv.addEventListener("pointerdown",pdown); cv.addEventListener("pointermove",pmove);
+  cv.addEventListener("pointerup",pup); cv.addEventListener("pointercancel",pup);
+  raf=requestAnimationFrame(frame);
+  return ()=>{ alive=false; cancelAnimationFrame(raf);
+    window.removeEventListener("resize",resize); window.removeEventListener("keydown",kd); window.removeEventListener("keyup",ku);
+    cv.remove(); };
+}
+
 
 /* =====================================================
    GAME: Rocket Hop — tap to boost through the asteroid gates

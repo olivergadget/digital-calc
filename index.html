@@ -269,7 +269,7 @@
 /* =====================================================
    SETTINGS
    ===================================================== */
-const VERSION = "79";   // shown at the bottom of every screen; bump on every update
+const VERSION = "80";   // shown at the bottom of every screen; bump on every update
 
 // Game requests go to this form; the answers are collected by the form itself.
 const REQUEST_FORM_URL = "https://forms.gle/m2qGqXSPpsvo3iob7";
@@ -1096,7 +1096,7 @@ function press(k){
     if (pctCount >= 4){ pctCount = 0; press("ac"); openSecret(); return; }
     cur = String(+cur/100); typed=""; show(cur); return;
   }
-  if (k==="="){ showCap(runEquals); return; }   // the robot check pops up first; runEquals runs once it is ticked
+  if (k==="="){ runEquals(); return; }   // main calculator page: = works straight away, no robot check
   // operator: × and ÷ are worked out before + and −
   if (op!==null && fresh) op = k; else apply(k);
   fresh = true; typed = "";
@@ -1262,7 +1262,7 @@ function buildAdmin(){
   { const c = tool("\u{1F512}","Change password","Sets a new sign-in password on this device, and shows the hash to paste into the file to make it permanent."); const inp = mk("input",null,null,c); inp.type = "text"; inp.placeholder = "New password"; inp.autocapitalize = "off"; inp.autocomplete = "off"; inp.spellcheck = false;
     btn(c, "Update", "key", () => { const v = inp.value; if (!v){ adminToast("Type a new password first"); return; } const h = sha256hex(v); try { localStorage.setItem("arcadePass", h); } catch(e){} inp.value = ""; let hd = c.querySelector(".ahash"); if (!hd) hd = mk("div","ahash",null,c); hd.textContent = "passHash: " + h; adminToast("Password changed on this device"); }); }
   { const c = tool("⏰","School-hours reminder","The 8:35 to 3:35 school-day pop-up."); const t = btn(c, adminCfg.reminder?"On":"Off", "atog "+(adminCfg.reminder?"on":"off"), () => { adminCfg.reminder = !adminCfg.reminder; cfgSave(); t.textContent = adminCfg.reminder?"On":"Off"; t.className = "abtn atog "+(adminCfg.reminder?"on":"off"); }); }
-  { const c = tool("\u{1F916}","Robot check","The “I’m not a robot” check on = and on sign-in."); const t = btn(c, adminCfg.captcha?"On":"Off", "atog "+(adminCfg.captcha?"on":"off"), () => { adminCfg.captcha = !adminCfg.captcha; cfgSave(); t.textContent = adminCfg.captcha?"On":"Off"; t.className = "abtn atog "+(adminCfg.captcha?"on":"off"); }); }
+  { const c = tool("\u{1F916}","Robot check","The “I’m not a robot” check on the admin sign-in screen."); const t = btn(c, adminCfg.captcha?"On":"Off", "atog "+(adminCfg.captcha?"on":"off"), () => { adminCfg.captcha = !adminCfg.captcha; cfgSave(); t.textContent = adminCfg.captcha?"On":"Off"; t.className = "abtn atog "+(adminCfg.captcha?"on":"off"); }); }
   { const c = tool("\u{1F4E2}","Announcement","A banner shown to players on the games screen."); const inp = mk("input",null,null,c); inp.type = "text"; inp.placeholder = "Message for players"; inp.value = adminCfg.announce || "";
     btn(c, "Show", "go", () => { adminCfg.announce = inp.value.trim(); cfgSave(); adminToast(adminCfg.announce?"Banner set":"Banner cleared"); });
     btn(c, "Clear", "", () => { adminCfg.announce = ""; inp.value = ""; cfgSave(); adminToast("Banner cleared"); }); }

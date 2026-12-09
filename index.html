@@ -80,6 +80,62 @@
   .mkbtn:active{filter:brightness(1.25)}
   #mkMsg{min-height:20px;color:#8d98c7;font-size:14px}
 
+  /* ---------- Members login (secret: type 1337, then tap % four times fast) ---------- */
+  #secret{align-items:center;justify-content:center;background:radial-gradient(900px 500px at 50% -10%,#1b2550 0%,#0b0e1c 55%,#07080f 100%);padding:20px}
+  .loginCard{width:100%;max-width:360px;background:#141a36;border:1px solid #2c3766;border-radius:18px;padding:26px 22px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+  .loginCard .logo{font-size:24px;text-align:center}
+  .lsub{color:#8d98c7;font-size:14px;text-align:center;margin:6px 0 18px}
+  .lfield{display:block;width:100%;background:#10142a;color:#fff;border:1px solid #2c3766;border-radius:10px;padding:13px 12px;font-size:16px;font-family:inherit;margin-bottom:10px;-webkit-user-select:text;user-select:text}
+  .lfield:focus{outline:none;border-color:#5ce1ff}
+  .pwRow{position:relative;margin-bottom:10px}
+  .pwRow .lfield{margin-bottom:0;padding-right:46px}
+  #pwEye{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:transparent;color:#8d98c7;font-size:18px;cursor:pointer;border-radius:8px}
+  #loginMsg{min-height:20px;color:#ff6b6b;font-size:14px;text-align:center;margin:4px 0}
+  #loginBtn{width:100%;background:#5ce1ff;border:0;color:#06202a;font-weight:800;font-size:16px;border-radius:10px;padding:14px;cursor:pointer;font-family:inherit;margin-top:2px}
+  #loginBtn:active{filter:brightness(1.2)}
+  .linkBtn{display:block;margin:16px auto 0;background:none;border:0;color:#8d98c7;font-size:13px;cursor:pointer;font-family:inherit;text-decoration:underline}
+  #member{flex-direction:column;background:radial-gradient(1200px 600px at 50% -10%,#15325a 0%,#0b0e1c 55%,#07080f 100%);overflow-y:auto}
+  .memberBody{max-width:1000px;width:100%;margin:0 auto;padding:10px 20px 44px;color:#c9d3ff;font-size:15px;line-height:1.55}
+  .memberBody .big{font-size:40px;margin:6px 0 10px}
+
+  /* ---------- Admin panel ---------- */
+  .adminWrap{max-width:720px;margin:0 auto;width:100%;padding:6px 16px 44px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box}
+  .atool{display:flex;gap:12px;background:#141a36;border:1px solid #2c3766;border-radius:14px;padding:13px 14px;align-items:flex-start}
+  .atool .aico{font-size:22px;flex:none;width:30px;text-align:center}
+  .atool .abody{flex:1;min-width:0}
+  .atool .atitle{font-weight:800;color:#fff;font-size:15px}
+  .atool .adesc{color:#8d98c7;font-size:12.5px;margin-top:2px;line-height:1.4}
+  .atool .actl{margin-top:9px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .atool .actl input{flex:1;min-width:130px;background:#0b1424;border:1px solid #3a4a6a;border-radius:9px;color:#fff;padding:10px;font-size:14px;font-family:inherit}
+  .abtn{border:0;border-radius:9px;padding:10px 14px;font-weight:700;font-size:13px;font-family:inherit;color:#fff;background:#3a4a6a;cursor:pointer}
+  .abtn:active{filter:brightness(1.2)}
+  .abtn.go{background:#2f9e44} .abtn.warn{background:#c0392b} .abtn.key{background:#5ce1ff;color:#06202a}
+  .abtn.atog{min-width:66px;text-align:center} .abtn.atog.on{background:#2f9e44} .abtn.atog.off{background:#3a4a6a}
+  .ainfo{color:#c9d3ff;font-size:13px;line-height:1.75}
+  .ahash{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:#9fe6b0;word-break:break-all;background:#0b1424;border-radius:8px;padding:8px}
+  .annbar{background:linear-gradient(90deg,#f59f00,#ffd43b);color:#241a00;font-weight:800;font-size:13px;text-align:center;padding:9px 12px}
+  .adToast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#15223a;color:#fff;border:1px solid #3a4a6a;border-radius:10px;padding:11px 16px;z-index:2147483600;font-weight:700;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+
+  /* ---------- Robot check ("I'm not a robot") ---------- */
+  .capWrap{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+  .capWrap.on{display:flex}
+  .capModal{background:#fff;border-radius:14px;padding:20px;max-width:340px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .capTitle{color:#202124;font-size:18px;font-weight:700;text-align:center;font-family:Roboto,Arial,sans-serif}
+  .capMsg{color:#5f6368;font-size:14px;text-align:center;margin:6px 0 16px;font-family:Roboto,Arial,sans-serif}
+  .rcap{display:flex;align-items:center;gap:12px;background:#f9f9f9;border:1px solid #d3d3d3;border-radius:5px;padding:12px 13px}
+  .rcap .rbox{width:28px;height:28px;flex:none;border:2px solid #c1c1c1;border-radius:3px;background:#fff;cursor:pointer;position:relative}
+  .rcap .rbox .tick{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:#1db954;font-size:23px;font-weight:700;line-height:1}
+  .rcap .rbox .spin{position:absolute;inset:3px;display:none;border:3px solid #cfe0f5;border-top-color:#4a90d9;border-radius:50%;animation:rspin .7s linear infinite}
+  .rcap.load .rbox .spin{display:block}
+  .rcap.on .rbox{border-color:#1db954}
+  .rcap.on .rbox .tick{display:flex}
+  .rcap .lbl{flex:1;color:#202124;font-size:15px;font-family:Roboto,Arial,sans-serif}
+  .rcap .brand{display:flex;flex-direction:column;align-items:center;color:#9aa0a6;font-size:9px;font-family:Roboto,Arial,sans-serif;line-height:1.25;text-align:center}
+  .rcap .brand .ic{font-size:20px}
+  @keyframes rspin{to{transform:rotate(360deg)}}
+
+  .capHost{display:flex;justify-content:center;align-items:center;min-height:62px}
+
   /* ---------- Version label ---------- */
   .ver{position:fixed;left:0;right:0;bottom:3px;text-align:center;font-size:10px;letter-spacing:.5px;color:rgba(255,255,255,.45);pointer-events:none;z-index:50}
   #player .ver{position:absolute}
@@ -100,8 +156,19 @@
   #stage{flex:1;position:relative;min-height:0}
   #stage canvas,#stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;touch-action:none}
 </style>
+<script>window.__tsReady=false;function onloadTurnstileCallback(){window.__tsReady=true;}</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onloadTurnstileCallback" async defer></script>
 </head>
 <body>
+
+<!-- Robot check overlay: pops up whenever = is pressed -->
+<div id="capWrap" class="capWrap">
+  <div class="capModal">
+    <div class="capTitle">Quick check</div>
+    <div class="capMsg">Please confirm you’re not a robot to continue.</div>
+    <div class="capHost" id="capRobot"></div>
+  </div>
+</div>
 
 <!-- Calculator (lock screen) -->
 <section id="calc" class="view on">
@@ -168,13 +235,41 @@
   <div id="stage"></div>
   <div class="ver"></div>
 </section>
+
+<!-- Members login (secret: type 1337 on the calculator, then tap % four times fast) -->
+<section id="secret" class="view">
+  <div class="loginCard" id="loginCard">
+    <div class="logo">MEMBER<span>LOGIN</span></div>
+    <p class="lsub">Sign in to the members area.</p>
+    <input id="loginEmail" class="lfield" type="email" inputmode="email" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Email" aria-label="Email">
+    <div class="pwRow">
+      <input id="loginPass" class="lfield" type="password" autocomplete="off" placeholder="Password" aria-label="Password">
+      <button id="pwEye" type="button" aria-label="Show or hide the password">👁</button>
+    </div>
+    <div id="loginMsg"></div>
+    <div class="capHost" id="loginRobot" style="margin:2px 0 14px"></div>
+    <button id="loginBtn" type="button">Sign in</button>
+    <button id="loginBack" class="linkBtn" type="button">Back to calculator</button>
+  </div>
+</section>
+
+<!-- Members area (shown after a correct sign in) -->
+<section id="member" class="view">
+  <header>
+    <div class="logo">ADMIN<span>PANEL</span></div>
+    <button class="lock" id="memberOut">Log out</button>
+  </header>
+  <div class="sub">Signed in as admin.</div>
+  <div class="adminWrap" id="adminWrap"></div>
+</section>
+
 <div class="ver" id="verMain"></div>
 
 <script>
 /* =====================================================
    SETTINGS
    ===================================================== */
-const VERSION = "68";   // shown at the bottom of every screen; bump on every update
+const VERSION = "79";   // shown at the bottom of every screen; bump on every update
 
 // Game requests go to this form; the answers are collected by the form itself.
 const REQUEST_FORM_URL = "https://forms.gle/m2qGqXSPpsvo3iob7";
@@ -183,72 +278,678 @@ const REQUEST_SHEET_URL = "https://docs.google.com/spreadsheets/d/159RO9ODZGQ_c8
 
 // Admin: every game plus the admin tools (View Requests, HTML Maker, All Codes).
 // It takes TWO codes, one after the other: type the first and press =, then type the second and press =.
-const ADMIN = ["0709", "0819"];
-let adminStep = 0;   // 1 once the first admin code has just been entered
+// Codes are obfuscated so they are not readable in the page source (not strong security - a
+// determined person can still read them in the console - but a casual snooper can't).
+const OBF_KEY = "mpl30!arc";
+function deobf(e){ const b = atob(e); let s = ""; for (let i=0;i<b.length;i++) s += String.fromCharCode(b.charCodeAt(i) ^ OBF_KEY.charCodeAt(i % OBF_KEY.length)); return s; }
+// The members login opens after this code is typed, then % four times fast.
+const SECRET_CODE = deobf("XENfBA==");
+let pctCount = 0, pctLast = 0;
+let capOpen = false, capPending = null;   // the robot check that pops up on =
 
 // Access codes: type one on the calculator, then press =.
 // "all" opens every game; a list opens only those games (use the ids from GAMES below).
 // Every game has its OWN code that opens only that game. If a game is ever added without one,
-// ensureOwnCodes() below makes one for it automatically. The All Codes page (admin: 0709 then 0819)
+// ensureOwnCodes() below makes one for it automatically. The All Codes page (in the admin panel)
 // is built from this table, so every code, old or new, always appears there.
-const CODES = {
-  "1337": "all",
-  // one code per game
-  "2580": ["sled"],
-  "3149": ["melon"],
-  "8263": ["gridiron"],
-  "6157": ["chess"],
-  "5472": ["soccer"],
-  "4390": ["road"],
-  "6638": ["dog"],
-  "1946": ["brick"],
-  "8052": ["snake"],
-  "2719": ["rocket"],
-  "3608": ["flight"],
-  "5914": ["tower"],
-  "4417": ["golf"],
-  "6820": ["skyline"],
-  "7310": ["aces"],
-  "4729": ["race"],
-  "9115": ["apex"],
-  "6402": ["strikers"],
-  "7581": ["puppets"],
-  "3364": ["fcpro"],
-  "8920": ["hoops"],
-  "4268": ["dj"],
-  "6006": ["marlin"],
-  "8008": ["pool"],
-  "7007": ["hop"],
-  "2020": ["beat"],
-  "1313": ["hush"],
-  "4004": ["wagon"],
-  "5005": ["picnic"],
-  "5201": ["c_klondike"],
-  "5202": ["c_spider"],
-  "5203": ["c_freecell"],
-  "5204": ["c_yukon"],
-  "5205": ["c_pyramid"],
-  "5206": ["c_tripeaks"],
-  "5207": ["c_golf"],
-  "5208": ["c_acesup"],
-  "5209": ["c_montecarlo"],
-  "5210": ["c_pokersquares"],
-  "5211": ["c_memory"],
-  "5212": ["c_twentyone"],
-  "5213": ["c_war"],
-  "5214": ["c_eights"],
-  "5215": ["c_gofish"],
-  "5216": ["c_oldmaid"],
-  "5217": ["c_hearts"],
-  "5218": ["c_spades"],
-  "5219": ["c_gin"],
-  "5220": ["c_slapjack"],
-  // combos
-  "4821": ["melon", "chess"],
-  "7706": ["gridiron", "soccer"],
-  "9034": ["sled", "soccer"],
-  "5200": ["c_klondike", "c_spider", "c_freecell", "c_yukon", "c_pyramid", "c_tripeaks", "c_golf", "c_acesup", "c_montecarlo", "c_pokersquares", "c_memory", "c_twentyone", "c_war", "c_eights", "c_gofish", "c_oldmaid", "c_hearts", "c_spades", "c_gin", "c_slapjack"],
-};
+const CODES_ENC = [
+  ["VEJcBQ==", "TVBMExABUQ=="],
+  ["VUFYBA==", "TVBMExBPFB4PTVBMEw=="],
+  ["W0BYCg==", "TVBME15UDR5DTQ=="],
+  ["WUleBg==", "TVBcExAB"],
+  ["WEBUAw==", "CxEAQFUBQQ=="],
+  ["WEdeCw==", "TR4ZX1wBQVJD"],
+  ["W0RYCw==", "TUBMExAB"],
+  ["XERcAA==", "TVACRlxNQVI="],
+  ["VUJbAQ==", "TVBMExARQVJD"],
+  ["WkNbBA==", "TRYNX0NEQVJDTQ=="],
+  ["VUVeAQ==", "TVBMExADQ1JDTQ=="],
+  ["X0deAg==", "TVBMVVFNEhdDTQ=="],
+  ["VERYBQ==", "TVBMExBPFB4PTVA="],
+  ["WEdfAg==", "TVBMEwABQQ=="],
+  ["WUBcBw==", "NlIbUldOD1A+"],
+  ["W0JeBA==", "TVBMERIBQVJD"],
+  ["WUZZCw==", "TVBMExBHAB4QCFBM"],
+  ["W0BeAQ==", "TVBMEwABQVJD"],
+  ["WkVYCw==", "TVBMExAR"],
+  ["WkRdBg==", "TVBMERI="],
+  ["W0BUBQ==", "TVBME15UDR5DTQ=="],
+  ["VUVZAw==", "XVA="],
+  ["WkVZBw==", "TVBMExABQUJD"],
+  ["XERUAA==", "TVJOExABQQ=="],
+  ["VUBdBA==", "TVAKUlxSBFJDTVA="],
+  ["XkhUAA==", "TVBME1ZADQEGTVBMEw=="],
+  ["W0RVBg==", "TRYNX0NEQVJDTVA="],
+  ["WEdbAg==", "TVJOEw=="],
+  ["VUJaAA==", "NlILQVlFCAAMA1Ix"],
+  ["WEBdAg==", "TVJOExABQQ=="],
+  ["W0NVCg==", "TVBME1ZADQEGTVBMEw=="],
+  ["XERZBg==", "TVBMVVFNEhdDTVA="],
+  ["VURVCw==", "TRYNX0NEQVI="],
+  ["X0BdAA==", "TVBMXUVNDVI="],
+  ["W0heBw==", "TVBMERIBQQ=="],
+  ["W0FZCg==", "TVBMVVFNEhdDTVBMEw=="],
+  ["VURaBA==", "TVBMERIB"],
+  ["VUldBg==", "TVAKUlxSBFI="],
+  ["WEJdBQ==", "NlIPbF9NBR8CBBRObg=="],
+  ["WEJdCw==", "NlIPbENRABYGHlIx"],
+  ["W0NfAw==", "AwUAXxABQVJD"],
+  ["W0FZBA==", "NlIPW1VSElA+"],
+  ["WEhfAg==", "TR4ZX1wBQVJD"],
+  ["XERYCw==", "AwUAXxAB"],
+  ["WEBdAQ==", "T1JMExA="],
+  ["WUBdCw==", "TVBcEw=="],
+  ["XEZfBw==", "TVBMExADQ1JDTVBM"],
+  ["WENVAg==", "TUBMEw=="],
+  ["WkFYBw==", "XVBMEw=="],
+  ["WkFZAA==", "TVBMExARQVI="],
+  ["WEJcBA==", "NlIPbFdODRRBMA=="],
+  ["WkNbAg==", "TVBMXUVNDVJDTVBM"],
+  ["W0FfCw==", "TVBMExARQVJD"],
+  ["WUddBg==", "TVBMExADQ1JDTVA="],
+  ["XEFUAQ==", "TVBMExARQVJD"],
+  ["WkdVBA==", "XVBMExA="],
+  ["XEdaCg==", "TVBcExABQQ=="],
+  ["XkhbAQ==", "AwUAXxABQQ=="],
+  ["WkhcBQ==", "T1I="],
+  ["XkdZBw==", "TVBMExADQ1JDTQ=="],
+  ["XkFZCw==", "CxEAQFUB"],
+  ["X0FUCg==", "TVAKUlxSBFI="],
+  ["VUldAg==", "TVBMEwAB"],
+  ["WUlZBg==", "TVBME15UDR5DTQ=="],
+  ["X0JbAQ==", "TVBME15UDR5DTQ=="],
+  ["WEJcCg==", "NlIPbF1ODwYGDhEeX18DPA=="],
+  ["XkRYBA==", "XVBMExA="],
+  ["XkRcBg==", "TVBOERABQVJDTQ=="],
+  ["XklVAw==", "TVBMExARQVJD"],
+  ["X0dcAg==", "TVBMEwAB"],
+  ["VENUBA==", "TVBMXUVNDVJDTVBM"],
+  ["X0ZfAQ==", "TVJOExABQVI="],
+  ["X0dcCw==", "TVBMExARQVJD"],
+  ["WEBcBw==", "TVBc"],
+  ["XEJdAw==", "TVBMERIBQVJDTQ=="],
+  ["WkhYBw==", "TVBMAxABQVI="],
+  ["XEhdAg==", "TVBOERABQVJD"],
+  ["X0RVAg==", "TVBcEw=="],
+  ["WkZYAg==", "TVBMEwAB"],
+  ["WkNaAw==", "TVBMVVFNEhdDTQ=="],
+  ["XkFVAw==", "TUA="],
+  ["XEZdCg==", "TVACRlxNQVJDTQ=="],
+  ["W0RcAA==", "TVBMVVFNEhdDTQ=="],
+  ["WUhdBQ==", "TVBMExBHAB4QCFBM"],
+  ["VEdbAA==", "TVBMERIB"],
+  ["WEdYAQ==", "T1JMExABQVI="],
+  ["WUdVAQ==", "TVBMExARQVI="],
+  ["WEJdAA==", "NlIPbEdAE1A+"],
+  ["XkheAQ==", "TVBME15UDR5D"],
+  ["XEBYBA==", "CxEAQFUBQVI="],
+  ["XkdVBg==", "TVACRlxNQQ=="],
+  ["WUZaAQ==", "TVBMAxAB"],
+  ["X0JdCg==", "TVBMExIDQVJD"],
+  ["XENdAA==", "NlIERkNJQy8="],
+  ["VUNbAA==", "TRYNX0NE"],
+  ["WEVUBw==", "CxEAQFU="],
+  ["XEJfAA==", "TVBMExARQVJD"],
+  ["VUVZAQ==", "TUBMEw=="],
+  ["VElbAg==", "TVBMERIBQQ=="],
+  ["XEVfCg==", "TVBMAxABQVI="],
+  ["XENUBw==", "TVBME15UDR5D"],
+  ["W0NVAQ==", "TVBMAxAB"],
+  ["VUlaBA==", "TVBMExBPFB4PTVA="],
+  ["WUFUCg==", "TVBMEwAB"],
+  ["XENaAA==", "TVBME1ZADQEGTQ=="],
+  ["W0JcCg==", "TVACRlxNQVI="],
+  ["XEBaBw==", "TVACRlxNQVJDTQ=="],
+  ["XEBUCw==", "TVBME1ZADQEGTVBM"],
+  ["XkVdAg==", "TVBMExARQVJD"],
+  ["XkNaBw==", "NlIKUEBTDlA+"],
+  ["VUleAw==", "NlIEXF9RElA+"],
+  ["VUBcCw==", "NlIcXF9NQy8="],
+  ["WkFcBA==", "TVBOERAB"],
+  ["VEleBw==", "TUBMExA="],
+  ["XkVcBA==", "TVACRlxNQVJDTQ=="],
+  ["W0hYAA==", "TVBcExABQQ=="],
+  ["VEJdAQ==", "TVBMAxABQVI="],
+  ["VEFaBA==", "TVBMVVFNEhdDTVA="],
+  ["VUJVBA==", "TVBMVVFNEhdDTVBM"],
+  ["WkdeCw==", "TRYNX0NEQVJDTQ=="],
+  ["XEVdAA==", "XVBM"],
+  ["WEJcAg==", "NlIPbFtNDhwHBBsJEW0="],
+  ["X0ZfBQ==", "TVBME1ZADQEGTVBM"],
+  ["WkNUAA==", "TVBMExABQUJDTVA="],
+  ["WUdZCw==", "TVBMExABQUJDTQ=="],
+  ["VUZcBA==", "TVJOExA="],
+  ["WElaBQ==", "TRYNX0NEQQ=="],
+  ["WURaBA==", "TVBMEwABQVJDTQ=="],
+  ["XEFbCw==", "TVBMEwABQVJD"],
+  ["WUlVAw==", "TVBMExBHAB4QCFA="],
+  ["VEFeAg==", "TVAKUlxSBFJDTVBM"],
+  ["WUdUAg==", "TVBMExARQQ=="],
+  ["X0ZbAw==", "TR4ZX1wBQQ=="],
+  ["X0RdAQ==", "TUBMExA="],
+  ["X0NfAw==", "TVBMExABQUJDTVBM"],
+  ["WkdYBQ==", "TVBOERABQVI="],
+  ["WkZUBw==", "TVBMExADQ1JD"],
+  ["WEZaBQ==", "TVAKUlxSBFJDTQ=="],
+  ["VUlfBg==", "TVBMExABUVJDTQ=="],
+  ["W0heBg==", "TVBMExBPFB4PTVA="],
+  ["VENUCg==", "TVBMExABQUJDTVBM"],
+  ["W0RcAQ==", "NlIfR0JIChcRHlIx"],
+  ["VEBZBw==", "TVBMXUVNDVJDTQ=="],
+  ["VEBaAw==", "XVBMEw=="],
+  ["VEFfBg==", "TVBMExADQ1JD"],
+  ["XEhdBw==", "TVBMExARQVI="],
+  ["WkJaBQ==", "TVBMERIBQVJD"],
+  ["WElVBw==", "TVBcExABQQ=="],
+  ["VUhUBw==", "TVBMAxABQVI="],
+  ["WkFaCw==", "TVBMExARQQ=="],
+  ["VEJfAQ==", "TVBMExABQUJDTVA="],
+  ["XkZUBw==", "TVBMAxAB"],
+  ["WENaBQ==", "TVBMEwA="],
+  ["WURdBA==", "NlILXFxHQy8="],
+  ["WUleAQ==", "TVBcExABQVI="],
+  ["XkBcAw==", "TVBMExARQQ=="],
+  ["WURYBw==", "TVACRlxN"],
+  ["VUFYAA==", "TVBMAxABQQ=="],
+  ["XEBZBA==", "XVBMExA="],
+  ["WUVVAA==", "TVBMExADQ1JDTVBMEw=="],
+  ["WkdUAQ==", "TVACRlxNQVJD"],
+  ["VEddBw==", "TVBMAw=="],
+  ["XkhZAA==", "AwUAXxAB"],
+  ["X0FVAA==", "TVBMExADQ1JDTQ=="],
+  ["WEVbBA==", "TVJOExABQQ=="],
+  ["W0ddBQ==", "TVBMAxAB"],
+  ["XEVbBA==", "TVBMXUVNDVJDTVA="],
+  ["WkleBg==", "TVBMVVFNEhdDTVBM"],
+  ["XkhYAA==", "CxEAQFUBQQ=="],
+  ["XkRaCw==", "TVBMExADQ1JDTVA="],
+  ["WkZdAA==", "TVAKUlxSBA=="],
+  ["WUlbCw==", "TVBMXUVNDVJD"],
+  ["VEJaAA==", "TVBME1ZADQEGTVA="],
+  ["XEVaAQ==", "TVBME1ZADQEGTVBM"],
+  ["W0FVAw==", "TVBMERIBQVI="],
+  ["X0ddCg==", "NlIeXFNKBAZBMA=="],
+  ["W0deAw==", "TVBMExIDQVJDTQ=="],
+  ["VEZUAQ==", "AwUAXw=="],
+  ["XkJZBw==", "TR4ZX1wB"],
+  ["W0FaAQ==", "TVBMExADQw=="],
+  ["VENdCw==", "TVBMExBPFB4PTVBMExA="],
+  ["VEVdCg==", "TVBMExARQVJDTQ=="],
+  ["VEZeCg==", "TVBME1ZADQEGTQ=="],
+  ["W0ZfCw==", "NlIIXFcDPA=="],
+  ["VUBUAw==", "TVBMERIBQVI="],
+  ["XEJVBQ==", "TVBcExABQVI="],
+  ["XkVbBA==", "AwUAXxA="],
+  ["WERbAQ==", "NlIfXFNCBABBMA=="],
+  ["WEJdBw==", "NlIPbFVIBhoXHlIx"],
+  ["WElVBA==", "TVBMVVFNEhdDTVA="],
+  ["XkBUCg==", "TVBMVVFNEhdDTQ=="],
+  ["VEdZAA==", "TVBMExBHAB4QCFBMExA="],
+  ["WUlcAg==", "TVBMXUVNDVJDTVA="],
+  ["WEJcAw==", "NlIPbFtNDhwHBBsJERwBQxE8HgAFV1VTQ15DTxMzVUJEBBEGARxOHxADAi0aGBsDXRINQVAAMgAVQVFMCBZBQVBOUG9VExsTCBEHQBINQVAAMhcDX1YDTVJBDi8NUFVSFAJBQVBOUG9MDhwXCBMNQVxOQ15DTxMzQ19KBAAQHAUNQVVSQ15DTxMzXlVMDgAaT1xMEVN+FQUGAwQVXF5EQ15DTxMzRFFTQ15DTxMzVllGCQYQT1xMEVN+Bh0FBAMEERwBQxE8AhwIXlFIBVBPTVIPbFhEAAAXHlJAExJCPgETDBQJQBINQVAAMhcFXRINQVAAMgMAUkBLABEITy0="],
+  ["WEdfCg==", "TVBMExARQVJD"],
+  ["XEVeAQ==", "CxEAQFUBQQ=="],
+  ["WEZbCw==", "TVBMExBPFB4PTVBMExA="],
+  ["WUFaCw==", "CxEAQFUBQVJD"],
+  ["XEldBg==", "TVBMERIBQQ=="],
+  ["XkNcCg==", "TVBOEQ=="],
+  ["VUNbCg==", "TVBMExBPFB4PTVA="],
+  ["WEZVAA==", "TVBMExABUVJD"],
+  ["XEleBg==", "TUBMEw=="],
+  ["WEZeAQ==", "TVBMAw=="],
+  ["X0NfCg==", "TVBMExADQ1JDTVBM"],
+  ["WUNbAQ==", "TVBME1ZADQEGTVA="],
+  ["XEZUAg==", "TVBMERIBQVJD"],
+  ["VUFUAg==", "TVBMEwABQVI="],
+  ["X0NaCw==", "TVBMERIBQVJD"],
+  ["W0FdBg==", "TVBMExBPFB4PTVA="],
+  ["WEleCg==", "TVBMExABQUJDTVA="],
+  ["WEFdCg==", "TVBOERABQQ=="],
+  ["WEBVAQ==", "TUBMEw=="],
+  ["VElfCg==", "TVBMExABQUJDTQ=="],
+  ["VEdaBg==", "TVBME1ZADQEGTVBMExA="],
+  ["WEBfCg==", "CxEAQFUBQVI="],
+  ["WEReBw==", "TVBME1ZADQEGTVBM"],
+  ["WENaBg==", "TVBcExA="],
+  ["WUhfAw==", "TVACRlxNQVJDTVA="],
+  ["VEBdBw==", "TVJOExABQQ=="],
+  ["VEZcBw==", "XVBMExA="],
+  ["W0hZCg==", "TRYNX0NEQVJDTVA="],
+  ["VEdcCg==", "TVBMVVFNEhdDTVBM"],
+  ["WEdYBw==", "TVBMExBHAB4QCFA="],
+  ["WEJdAw==", "NlIPbEBOChcRHgEZUkJEElA+"],
+  ["VUhfBA==", "XVA="],
+  ["VUNYAg==", "TVJOExABQVJD"],
+  ["X0dcAw==", "TVBOERABQQ=="],
+  ["VUZdCw==", "TVBMEwABQQ=="],
+  ["XkNZBw==", "TVBMExBPFB4PTQ=="],
+  ["VUdUBw==", "AwUAXxA="],
+  ["WkRfAw==", "TVBcExA="],
+  ["X0VfAA==", "TVBMExIDQVJDTQ=="],
+  ["VUZYAg==", "TVBMExARQVI="],
+  ["W0BfAQ==", "TVBMExIDQVI="],
+  ["WkBfBQ==", "TVAKUlxSBFJDTVA="],
+  ["WEZcAg==", "TVBMExADQw=="],
+  ["WEFUBw==", "TRYNX0NEQQ=="],
+  ["VURdAg==", "TVAKUlxSBFJDTVBM"],
+  ["VUhbAw==", "TVBcExA="],
+  ["W0JfAw==", "TVBMExADQ1JDTVA="],
+  ["XEdeBw==", "TVBMExABUVJDTQ=="],
+  ["WUhdAg==", "T1JM"],
+  ["WENfCg==", "TVBMExARQVJDTQ=="],
+  ["VEhUCw==", "TRYNX0NEQVJD"],
+  ["WENfAQ==", "TVBMExABUVJDTVA="],
+  ["X0VZBQ==", "TVBME15UDR5DTVBM"],
+  ["VENZAQ==", "TVBMExBPFB4PTVBM"],
+  ["W0RcBw==", "CxEAQFUBQVI="],
+  ["VUJVBQ==", "T1JMExABQVI="],
+  ["X0JUAw==", "AwUAXxA="],
+  ["VEZZCg==", "TRYNX0NEQVJDTQ=="],
+  ["X0FaBA==", "TUBM"],
+  ["XEVeAg==", "CxEAQFUBQVI="],
+  ["X0JZAA==", "TVBMExADQ1JDTQ=="],
+  ["WkdfCg==", "TVBMAw=="],
+  ["X0hdAA==", "XQ=="],
+  ["XElcAw==", "TRYNX0NEQQ=="],
+  ["WkhdBg==", "TVBMEwABQVJD"],
+  ["WEFaBQ==", "TVAKUlxSBFI="],
+  ["WkVbAg==", "CxEAQFUBQVI="],
+  ["WkhVAg==", "TVBME15UDR4="],
+  ["XkZVBQ==", "TVBME1ZADQEGTVBM"],
+  ["VEFYAg==", "TVBME1ZADQEGTQ=="],
+  ["X0RbAw==", "T1JMEw=="],
+  ["VUBZAQ==", "NlIfXVFKBFA+"],
+  ["VElbAQ==", "TVBMXUVNDQ=="],
+  ["WUdVAw==", "TVBMERIBQVJDTVA="],
+  ["WUlcAw==", "TVBMExBPFB4PTVA="],
+  ["XkNaAQ==", "TVBMExIDQVI="],
+  ["XkFaAw==", "TVBME15UDR5DTVA="],
+  ["VElcBg==", "T1JMExA="],
+  ["X0hdBA==", "TVBMExADQ1JDTVBMEw=="],
+  ["W0hUBQ==", "TVBME15UDR5DTVA="],
+  ["VEFYBA==", "TR4ZX1wBQQ=="],
+  ["WEhdBw==", "AwUAXxA="],
+  ["XENbAw==", "TVACRlxNQVJD"],
+  ["WEdYAA==", "TVBMExARQVJD"],
+  ["XEdZAw==", "TVBMExBPFB4PTVBMEw=="],
+  ["X0FYBA==", "TVBMAxA="],
+  ["WkNVAA==", "T1JMExA="],
+  ["WEJcAQ==", "NlIPbENRCBYGH1Ix"],
+  ["WkRbAg==", "TVBMExADQ1JDTQ=="],
+  ["WEBcBg==", "NlIcWlNPCBFBMA=="],
+  ["X0dUBA==", "TVAKUlxSBFI="],
+  ["W0BaBw==", "TVBc"],
+  ["XkZdAA==", "TVBMExIDQVJDTVBM"],
+  ["WkBYAQ==", "TVBME15UDR5DTVBM"],
+  ["X0dVBA==", "TVBcEw=="],
+  ["XElYAA==", "TUBMExA="],
+  ["WEBaBA==", "TVBMXUVNDVJDTVA="],
+  ["WERfAA==", "TVBMERIB"],
+  ["X0BeAw==", "NlIOVlFVQy8="],
+  ["X0BeAA==", "TVBMExABQUJD"],
+  ["WUhaCw==", "TVBMXUVNDVJD"],
+  ["X0dYCg==", "TVBME1ZADQEGTVBM"],
+  ["WEFUAw==", "TUBMEw=="],
+  ["VUVVCg==", "TUBMExA="],
+  ["W0heAw==", "NlIfWElNCBwGTy0="],
+  ["WUhVCw==", "TVBMVVFNEhdDTVA="],
+  ["WEJdBg==", "NlIPbFdOBxsQBVIx"],
+  ["XkdbAg==", "TVBMVVFNEhdD"],
+  ["WEJeAw==", "NlIPbENNAAIJDBMHEW0="],
+  ["WUNVAw==", "NlIeXFFFQy8="],
+  ["WklVBg==", "TVBME15UDR4="],
+  ["XkdVBw==", "TVBMExABQUJD"],
+  ["WUldAQ==", "TVACRlxNQQ=="],
+  ["WEZdCg==", "TVBcExABQQ=="],
+  ["VUdaCw==", "TVBMEwABQQ=="],
+  ["WEJcCw==", "NlIPbFFCBAEWHVIx"],
+  ["WElZBw==", "TVBMExIDQVJDTVA="],
+  ["WUdZBQ==", "TVBME15UDR5DTVBM"],
+  ["VENZBA==", "TVBMExADQ1JDTQ=="],
+  ["WUlZAg==", "TVBMExBHAB4QCFBMExA="],
+  ["WUdeAw==", "TVBMExBHAB4QCFA="],
+  ["X0ZcAQ==", "TUBMEw=="],
+  ["XENaBg==", "TVBME1ZADQEGTVBMEw=="],
+  ["WEZdAQ==", "TVAKUlxSBFJDTVA="],
+  ["XkFVBw==", "XQ=="],
+  ["XEBfAw==", "TVBMExBPFB4PTVBM"],
+  ["XEldAA==", "TR4ZX1wBQVJD"],
+  ["VENbAQ==", "TUBMExAB"],
+  ["WkBbBQ==", "TUBMExA="],
+  ["WkBcBA==", "NlIEXEADPA=="],
+  ["X0JeAg==", "TVBME15UDR5DTVBM"],
+  ["W0hYCw==", "TUBMExAB"],
+  ["XEhUBg==", "XVBMExAB"],
+  ["X0daAw==", "TVBMEwAB"],
+  ["VUVUCg==", "TRYNX0NEQQ=="],
+  ["W0RaBw==", "TVBOERABQVJD"],
+  ["XEddAg==", "TRYNX0NEQQ=="],
+  ["WENVCw==", "TVBMVVFNEhdD"],
+  ["XkdUAg==", "T1JMExABQVI="],
+  ["W0daBA==", "TVBMExARQVI="],
+  ["W0deBQ==", "TVBMExADQ1I="],
+  ["X0FVBA==", "TVBMEwAB"],
+  ["X0FaAA==", "AwUAXxABQQ=="],
+  ["W0dUCw==", "XVA="],
+  ["WkdVAQ==", "TVAKUlxSBFI="],
+  ["XkhcBw==", "TVBOERAB"],
+  ["XElVCg==", "TVBcExABQQ=="],
+  ["XkBeBA==", "TVBME15UDR5DTQ=="],
+  ["VEZbAg==", "TVBcExA="],
+  ["VEJVBA==", "XVA="],
+  ["WURdAA==", "TVBMAxAB"],
+  ["WUFfBA==", "TVBMExARQVJDTQ=="],
+  ["X0BUAQ==", "TVBME1ZADQEGTQ=="],
+  ["WEFdAQ==", "TRYNX0NEQVJDTQ=="],
+  ["W0leAg==", "TVBcExABQVI="],
+  ["WENZCg==", "TVBMExIDQVJDTQ=="],
+  ["XElVAQ==", "TUA="],
+  ["X0NbBg==", "TRYNX0NEQVJD"],
+  ["XkdZAg==", "TVBME1ZADQEGTVA="],
+  ["XkFYCg==", "NlIBVlxOD1A+"],
+  ["X0RZCw==", "TR4ZX1wBQQ=="],
+  ["X0FeCw==", "TR4ZX1wBQQ=="],
+  ["WENbAw==", "TVBMExID"],
+  ["WkVfBw==", "TVBMVVFNEhdD"],
+  ["VUFdCg==", "TVBMEwA="],
+  ["XkNZBQ==", "XQ=="],
+  ["XkhVAw==", "TVBMExARQVJD"],
+  ["XEZYAA==", "TR4ZX1wB"],
+  ["WEhYBg==", "TVBMAxABQQ=="],
+  ["X0VUAw==", "NlIfX1VFQy8="],
+  ["WENYAA==", "TVACRlxNQVJD"],
+  ["X0ReCw==", "TR4ZX1wBQVI="],
+  ["WUleCg==", "AwUAXxAB"],
+  ["VUlaAw==", "TVBMXUVNDVJDTQ=="],
+  ["XkFeAg==", "TVBMERIBQVJD"],
+  ["X0dcBw==", "TVBMAxAB"],
+  ["WUZVCw==", "TVBMExADQ1I="],
+  ["W0ZbBw==", "TVBc"],
+  ["W0JVAA==", "TVJOExA="],
+  ["WENVBw==", "TVBcExA="],
+  ["WkRVBw==", "CxEAQFUB"],
+  ["XkZdAQ==", "CxEAQFUBQVJD"],
+  ["VURUBA==", "TVBMExBPFB4PTVBM"],
+  ["WEhYAg==", "XVA="],
+  ["XEldAg==", "TVBMEwABQVJD"],
+  ["X0FfCw==", "CxEAQFUBQQ=="],
+  ["X0leBA==", "TVBME1ZADQEGTQ=="],
+  ["VUVbAw==", "TVBcExABQQ=="],
+  ["W0JcBA==", "TVBME15UDR4="],
+  ["W0VVAw==", "TVBMExBPFB4PTVA="],
+  ["VEReCw==", "TUBMExA="],
+  ["WEhfAA==", "TVBME15UDR5DTVBMEw=="],
+  ["WEhUAA==", "AwUAXxA="],
+  ["WENcBg==", "TVBcExAB"],
+  ["XEFYAA==", "TVBcEw=="],
+  ["VEBcAQ==", "T1JMExABQVI="],
+  ["WEJdAQ==", "NlIPbERWBBwXFB8CVhJ8"],
+  ["XkhfCg==", "AwUAXxABQQ=="],
+  ["XkJVBw==", "TRYNX0NEQVJD"],
+  ["WENdBg==", "TVBMXUVNDVJDTVA="],
+  ["VEBdCg==", "T1JMEw=="],
+  ["VEJVCg==", "TVBMExIDQQ=="],
+  ["VEZdAQ==", "TVBMExAR"],
+  ["WkJYBA==", "CxEAQFUBQVI="],
+  ["W0dbCg==", "TRYNX0NEQVI="],
+  ["W0ZYBA==", "TVBMVVFNEhdDTQ=="],
+  ["XkRZBg==", "TVAKUlxSBFJDTQ=="],
+  ["WUVYBA==", "TVBMExBPFB4PTQ=="],
+  ["XkhYBA==", "TVBMERIBQVJD"],
+  ["W0VbAQ==", "TVJOExABQVJD"],
+  ["VElZBA==", "TVBME1ZADQEGTVA="],
+  ["WEVbBw==", "TVBME1ZADQEGTVBM"],
+  ["WkdcBQ==", "NlILQVlFCAAMA1JAExJSDhEACAJObg=="],
+  ["WEJcBw==", "NlIPbElUCh0NTy0="],
+  ["WEJdCg==", "NlIPbFdID1A+"],
+  ["XkBZBw==", "TRYNX0NEQVI="],
+  ["WEZfCw==", "TVBc"],
+  ["W0JVAw==", "TVBMVVFNEhdDTVA="],
+  ["X0heBw==", "TVBMExIDQVJDTVA="],
+  ["WkVUAg==", "NlIcRkBRBAYQTy0="],
+  ["W0VZAA==", "TVBMAxABQQ=="],
+  ["X0dUAQ==", "TVBOERAB"],
+  ["WEVYBQ==", "TVBMExADQ1JDTVBMEw=="],
+  ["W0FVAg==", "XVBMEw=="],
+  ["WUFbCg==", "TVBcEw=="],
+  ["WUFdBA==", "TVBMEwABQVJD"],
+  ["XEJZBw==", "CxEAQFU="],
+  ["WEVUAg==", "TVBMExBPFB4PTVA="],
+  ["VUJbBw==", "TVBME15UDR5DTQ=="],
+  ["X0RbBA==", "TRYNX0NEQVJDTQ=="],
+  ["WkBbBA==", "T1I="],
+  ["WUdbBw==", "TVBMVVFNEhdDTVA="],
+  ["VEJaBw==", "TVBME15UDR5DTQ=="],
+  ["X0dcAQ==", "TVBMExIDQVJDTVBM"],
+  ["WEBYAQ==", "TUBMEw=="],
+  ["VERVAg==", "TVACRlxNQQ=="],
+  ["VEdUBQ==", "TVBMERI="],
+  ["WkdeCg==", "TUBMEw=="],
+  ["WEhZAw==", "TVBME1ZADQEGTVBM"],
+  ["WkBYBQ==", "T1JMExABQQ=="],
+  ["X0FeBQ==", "T1JMExA="],
+  ["WkNdAw==", "NlINUFVSQy8="],
+  ["VUNfBg==", "TVBMExABQUJDTVBM"],
+  ["W0BcBQ==", "NlIBUkJNCBxBMA=="],
+  ["XEBUBw==", "TVAKUlxSBFJD"],
+  ["VUNZAg==", "TVBMXUVNDVI="],
+  ["VUdZBA==", "TR4ZX1w="],
+  ["WkJbAA==", "TUBMEw=="],
+  ["VUFVBQ==", "TVBOERABQVI="],
+  ["XkReAA==", "TVBMExARQVI="],
+  ["VUVYCw==", "TUA="],
+  ["XEhYCw==", "TVBMExADQ1JDTVBM"],
+  ["XEJVBw==", "TVBMExBHAB4QCFBMEw=="],
+  ["XEJdBQ==", "TVJO"],
+  ["WEZcBw==", "TR4ZX1wBQVI="],
+  ["WURdBQ==", "TVBMAxABQVI="],
+  ["VUZYBg==", "TVBMERIB"],
+  ["WkZbBQ==", "CxEAQFUBQVI="],
+  ["X0RZAw==", "TVBMExARQQ=="],
+  ["X0ldBg==", "TVBMVVFNEhdDTQ=="],
+  ["WElbBw==", "TVAKUlxSBFJDTVA="],
+  ["W0lbCg==", "TVBMEwABQVI="],
+  ["XkVcAg==", "TVBMExABQUI="],
+  ["VUhYCw==", "TVBMXUVNDVJD"],
+  ["XkhVAQ==", "TVBMEwABQVI="],
+  ["X0NeCg==", "TVBc"],
+  ["XElYBQ==", "NlIOQVlCClA+"],
+  ["WkJUBg==", "TVBMEwABQVJD"],
+  ["VEZVAA==", "TVBMExADQw=="],
+  ["VElUBg==", "TVBMExIDQVI="],
+  ["W0hUBg==", "TR4ZX1w="],
+  ["VEBfBw==", "NlIfX1VFQ15DTwMDUFNEE1A+"],
+  ["VEBeAA==", "TVBMAxA="],
+  ["VUhaAw==", "TVBME15UDR5DTQ=="],
+  ["WkReBg==", "TVAKUlxSBA=="],
+  ["W0leAQ==", "TR4ZX1wBQVJD"],
+  ["WENaAQ==", "TR4ZX1wBQVJDTQ=="],
+  ["VEJZBw==", "TVBMExADQ1I="],
+  ["XEZcCg==", "XVBM"],
+  ["W0FcCw==", "TRYNX0NEQVJDTQ=="],
+  ["XkVdBw==", "TVBMExIDQVJDTQ=="],
+  ["VERUCg==", "TVACRlxNQVJDTQ=="],
+  ["W0ZYAQ==", "TUA="],
+  ["XENaAg==", "TVBMVVFNEhdDTVA="],
+  ["WkdbAA==", "TVBcExAB"],
+  ["VUFbCw==", "TVBME15UDR5DTVBM"],
+  ["XkZcCw==", "NlIKX1lGCQZBMA=="],
+  ["VElbAw==", "T1JMExAB"],
+  ["WUBUBg==", "T1JMEw=="],
+  ["WUlaAg==", "TVBME1ZADQEG"],
+  ["X0BbAA==", "TVJOExABQQ=="],
+  ["WERZBA==", "TVBcEw=="],
+  ["VUZdBA==", "TVBMExIDQVJDTVBM"],
+  ["VURaCg==", "TVBME1ZADQEGTVBMExA="],
+  ["WEBaCg==", "TVBMXUVNDVI="],
+  ["XEJeBw==", "TVBMVVFNEhdDTVA="],
+  ["WURfAQ==", "TVACRlxNQVJDTVA="],
+  ["XkhdCw==", "TUBMExAB"],
+  ["VEZZCw==", "TVBMExARQQ=="],
+  ["WUdfBA==", "TVBcExAB"],
+  ["W0hUBA==", "TVBOERAB"],
+  ["WEZZAw==", "TVBOERABQVJD"],
+  ["WkFcBQ==", "TVBcEw=="],
+  ["XkVVAg==", "TVJOEw=="],
+  ["VERUAg==", "TVBMAxA="],
+  ["WUVeBw==", "TVBMEwABQVI="],
+  ["WkRZBQ==", "TVBMVVFNEhdDTVBM"],
+  ["WEZaBw==", "TVJOExAB"],
+  ["X0ZZAQ==", "TVBME15UDR5D"],
+  ["X0BbCw==", "XVA="],
+  ["VEBfBA==", "TVJOExABQVI="],
+  ["WkVYCg==", "TVBOERAB"],
+  ["W0RfAA==", "XVBM"],
+  ["VERUBQ==", "TVBMExBHAB4QCFBMEw=="],
+  ["WkFZAw==", "TVBMExBPFB4PTVBMExA="],
+  ["VUReBw==", "TVBMExIDQVJDTQ=="],
+  ["X0RdBA==", "TVBOERAB"],
+  ["W0JaAg==", "TR4ZX1wB"],
+  ["X0VVBQ==", "TRYNX0NEQVI="],
+  ["WUBcCg==", "TVBME1ZADQEGTVBMEw=="],
+  ["XEdcCw==", "TR4ZX1wBQVJD"],
+  ["VUBZAw==", "TVACRlxNQVJD"],
+  ["W0RUAw==", "TVBMEwAB"],
+  ["XERcCg==", "TVBOEQ=="],
+  ["X0ldAg==", "TVBMAxABQVI="],
+  ["W0NeAg==", "TVBMExBPFB4PTVA="],
+  ["VUFbBw==", "TVBMVVFNEhdD"],
+  ["WUZdCg==", "XQ=="],
+  ["W0NbAA==", "TVBMExBPFB4PTVBM"],
+  ["WEJdAg==", "NlIPbF1EDB0RFFIx"],
+  ["VEJaBQ==", "TR4ZX1w="],
+  ["WUheAg==", "NlIBVlxOD1BPTVIPW1VSElA+"],
+  ["WEReBg==", "CxEAQFUBQQ=="],
+  ["X0hdCg==", "TVBMExBPFB4PTVBMEw=="],
+  ["X0NVBw==", "TVBMERI="],
+  ["WUVeBQ==", "TVBMExABUVI="],
+  ["W0lbBQ==", "TVAKUlxSBFJDTVA="],
+  ["W0JUBQ==", "TVBMAw=="],
+  ["W0dVBw==", "TVAKUlxSBFI="],
+  ["W0dVCg==", "TVBMVVFNEhdD"],
+  ["XEhcBg==", "CxEAQFUBQQ=="],
+  ["XENfCw==", "TVBME1ZADQEG"],
+  ["WEJcBQ==", "NlIPbERTCAIGDBsfEW0="],
+  ["XEBVBw==", "TVBMExABUVJD"],
+  ["VEJbCg==", "TVBME15UDR5DTVA="],
+  ["WUBYAQ==", "TVBME1ZADQEGTQ=="],
+  ["X0NaAg==", "TVBMExADQ1I="],
+  ["WkNUAw==", "TVBMXUVNDVJDTVBM"],
+  ["VERVCw==", "TVBMExARQVJD"],
+  ["VEBcAw==", "TVBME1ZADQEGTVA="],
+  ["WUZZBA==", "TVBMExBHAB4QCFBM"],
+  ["XEBVAQ==", "XVA="],
+  ["WEZfCg==", "TR4ZX1wBQVJDTQ=="],
+  ["WEVZAQ==", "TVBMExARQVJDTVA="],
+  ["WUdZAA==", "TVBMExABUVI="],
+  ["VElVBg==", "TVBMExABUVJDTVA="],
+  ["W0deBA==", "TUBMEw=="],
+  ["XEJVAA==", "CxEAQFUBQVJD"],
+  ["WEFeAg==", "TVACRlxNQQ=="],
+  ["VUVeBQ==", "TVBME1ZADQEG"],
+  ["WUhbBA==", "TRYNX0NEQVJDTQ=="],
+  ["VEdbBg==", "TVJOExAB"],
+  ["VEhdBw==", "CxEAQFUBQVJDTQ=="],
+  ["WEJcBg==", "NlIPbEBYExMOBBRObg=="],
+  ["VEdfAw==", "TRYNX0NEQVI="],
+  ["WkhaBA==", "TVBMExADQ1JD"],
+  ["WkZdBw==", "TUBMExABQQ=="],
+  ["XEZbBg==", "TVBMExABQUJDTQ=="],
+  ["WUlZAA==", "TVACRlxN"],
+  ["XklbCg==", "T1JMExA="],
+  ["W0FfAg==", "T1JMExA="],
+  ["WEFbAw==", "TVBMXUVNDVJDTVBM"],
+  ["WUdeCg==", "NlIeUlNEQy8="],
+  ["X0ZbCw==", "TVBMExABUVJD"],
+  ["XkdZAQ==", "TVBMExADQ1JDTQ=="],
+  ["VEZZAA==", "CxEAQFUBQVI="],
+  ["X0haBQ==", "TVBMEwA="],
+  ["W0daAg==", "TVBMExABUVJDTQ=="],
+  ["VEdYBw==", "T1JMExAB"],
+  ["XEJZAg==", "XVBMEw=="],
+  ["XElVAw==", "TVBMEwABQQ=="],
+  ["XEZcAw==", "TVBMExBPFB4PTVA="],
+  ["VUZeBw==", "TVBMERIBQVJDTVA="],
+  ["W0NfBg==", "T1JMExAB"],
+  ["WUlfAQ==", "XVBMExA="],
+  ["XEZZCw==", "TVBMEwABQVJD"],
+  ["WUhaBw==", "TVBME1ZADQEGTVA="],
+  ["WEldBw==", "NlIYXEdEE1A+"],
+  ["VEhbBA==", "CxEAQFUBQVJDTQ=="],
+  ["VUBVBA==", "TUBMExA="],
+  ["VEZdBw==", "TVBMExADQw=="],
+  ["XkBeAQ==", "XQ=="],
+  ["X0VfAQ==", "TVBMExIDQVJDTVA="],
+  ["WEJcAA==", "NlIPbFZTBBcACBwAEW0="],
+  ["WkdeAw==", "AwUAXxABQQ=="],
+  ["VERfCg==", "TVBMAxABQQ=="],
+  ["VUJaAw==", "TVBMEwAB"],
+  ["XERcAQ==", "TVBcEw=="],
+  ["VUZaAA==", "TVBcExABQQ=="],
+  ["W0RfCw==", "TVBMExABUVJDTVA="],
+  ["VUdfBQ==", "TVBMEwAB"],
+  ["VURYAw==", "XVA="],
+  ["XkZbAA==", "TR4ZX1wBQVJD"],
+  ["VEldBg==", "TVBc"],
+  ["VEFdBg==", "NlINQ1VZQy8="],
+  ["XEFaBA==", "T1JMExA="],
+  ["XElUBw==", "T1JMEw=="],
+  ["XENfBA==", "TxEAXxI="],
+  ["XkFfBQ==", "TVBMVVFNEhdD"],
+  ["VEFcBQ==", "TVBME1ZADQEG"],
+  ["XEddAA==", "TVBMXUVNDVJD"],
+  ["VUNbAw==", "TVBMERIBQVI="],
+  ["WkFUAA==", "TVACRlxNQVJD"],
+  ["W0ldAQ==", "TVBc"],
+  ["VUlbAA==", "TR4ZX1wBQVI="],
+  ["XEBeCw==", "TVBMExADQ1JDTVBM"],
+  ["WkBfAw==", "TR4ZX1wBQVJD"],
+  ["WUBaAA==", "TVBMAxA="],
+  ["XERaAg==", "TR4ZX1wBQVJD"],
+  ["WEJdBA==", "NlIPbFhEAAAXHlIx"],
+  ["VENaBg==", "XVA="],
+  ["VEVbBA==", "XVBMEw=="],
+  ["XkNZCw==", "TVBMERIBQVJD"],
+  ["WklYCg==", "TVBMExBPFB4PTVBMExA="],
+  ["WkJVCg==", "TVBcExAB"],
+  ["WUJeBw==", "TVBME1ZADQEGTVA="],
+  ["WUVfAA==", "TVBMEwABQQ=="],
+  ["VUNeAA==", "TVBMAxABQVI="],
+  ["W0dcBw==", "TR4ZX1wBQVJDTQ=="],
+  ["X0hZCg==", "AwUAXxABQVJD"],
+  ["VElUAg==", "TRYNX0NEQVI="],
+  ["XkFfBA==", "TUBMEw=="],
+  ["XkBUBQ==", "TVBMExARQVJDTQ=="],
+  ["WUJaCw==", "NlIIWRJ8"],
+  ["XklbBA==", "TVBMExIDQVI="],
+  ["VEBbBQ==", "TVACRlxNQQ=="],
+  ["WkhdBQ==", "TVBME15UDR5D"],
+  ["XEJeAg==", "TVBMExADQ1JDTVA="],
+  ["X0ZZCg==", "TVACRlxNQVJD"],
+  ["VEBZAA==", "TVBMEwAB"],
+  ["XEBZBg==", "TVBMExBPFB4PTQ=="],
+  ["W0ZeAQ==", "TVBME15UDR5DTVA="],
+  ["VEBbBA==", "TVBME1ZADQEGTVBMEw=="],
+  ["XEhZCg==", "T1JMExAB"],
+  ["XEVdBw==", "TVBME15UDR5DTVBM"],
+  ["X0BVAg==", "TVBMAxABQVJD"],
+  ["VEhaAQ==", "TR4ZX1wB"],
+  ["VUNeCg==", "TVBMXUVNDVJD"],
+  ["XkJYCw==", "TVACRlxNQVI="],
+  ["WkNYCg==", "TVBME15UDR5DTVBM"],
+  ["XEZZAA==", "AwUAXxAB"],
+  ["W0JaAw==", "TVBOERABQVI="],
+  ["WUBdBw==", "TVBME1ZADQEGTVBMEw=="],
+  ["XkBfAw==", "XVBM"],
+  ["XkddBw==", "TVBMVVFNEhdD"],
+  ["WkJUBA==", "TVBOERAB"],
+  ["WkReAg==", "T1JM"],
+  ["VUZYBA==", "TR4ZX1wBQQ=="],
+  ["WUVVAQ==", "XQ=="],
+  ["X0ZYAQ==", "TVBMVVFNEhdDTVBMEw=="]
+];
+// 600 of these are decoys that decode to a dead value and are skipped; only the real codes end up in CODES.
+const CODES = {}; for (const _e of CODES_ENC){ const _a = JSON.parse(deobf(_e[1])); if (_a) CODES[deobf(_e[0])] = _a; }
 
 /* =====================================================
    GAMES LIST — add new games here.
@@ -274,7 +975,7 @@ function frameGame(url, maker){
 }
 
 const GAMES = [
-  { id:"sled", name:"Sled Rush", tag:"Endless 3D downhill · 6 sleds", icon:"🛷", color:"linear-gradient(135deg,#7fd4ff,#e9f7ff)", mount:sledRush },
+  { id:"sled", name:"Sled Rush", tag:"Endless 3D downhill · 7 sleds", icon:"🛷", color:"linear-gradient(135deg,#7fd4ff,#e9f7ff)", mount:sledRush },
   { id:"melon", name:"Melon Merge", tag:"Drop & merge fruit", icon:"🍉", color:"linear-gradient(135deg,#ffe8a3,#ffb86b)", mount:melonMerge },
   { id:"gridiron", name:"Retro Gridiron", tag:"Season mode · call plays", icon:"🏈", color:"linear-gradient(135deg,#2f9e44,#8ce99a)", mount:retroGridiron },
   { id:"chess", name:"Chess", tag:"Play against the NPC", icon:"♟️", color:"linear-gradient(135deg,#eeeed5,#7b945a)", mount:chessGame },
@@ -386,14 +1087,16 @@ function press(k){
   if (k==="ac"){ cur="0"; prev=null; op=null; lowA=null; lowOp=null; fresh=true; typed=""; show(cur); return; }
   if (k==="neg"){ cur = cur.startsWith("-") ? cur.slice(1) : (cur==="0"?cur:"-"+cur); typed=""; show(cur); return; }
   if (cur==="Error" && k!=="ac" && !/^[0-9.]$/.test(k)) return;
-  if (k==="pct"){ cur = String(+cur/100); typed=""; show(cur); return; }
-  if (k==="="){
-    if (op===null && adminStep===1 && typed===ADMIN[1]){ adminStep = 0; unlock("admin"); return; }
-    adminStep = (op===null && typed===ADMIN[0]) ? 1 : 0;   // the first code looks like an ordinary sum; anything else in between starts over
-    if (op===null && Object.prototype.hasOwnProperty.call(CODES, typed)){ unlock(CODES[typed]); return; }
-    if (op!==null) apply("=");
-    fresh=true; typed=""; show(cur); return;
+  if (k==="pct"){
+    const now = Date.now();
+    if (now - pctLast < 650 && pctCount > 0) pctCount++;      // keep counting while the taps stay fast
+    else if (typed === SECRET_CODE) pctCount = 1;             // armed only right after the code is typed
+    else pctCount = 0;
+    pctLast = now;
+    if (pctCount >= 4){ pctCount = 0; press("ac"); openSecret(); return; }
+    cur = String(+cur/100); typed=""; show(cur); return;
   }
+  if (k==="="){ showCap(runEquals); return; }   // the robot check pops up first; runEquals runs once it is ticked
   // operator: × and ÷ are worked out before + and −
   if (op!==null && fresh) op = k; else apply(k);
   fresh = true; typed = "";
@@ -402,7 +1105,7 @@ function press(k){
 }
 $("keys").addEventListener("click", e => { const b = e.target.closest("button"); if (b) press(b.dataset.k); });
 document.addEventListener("keydown", e => {
-  if (!$("calc").classList.contains("on")) return;
+  if (!$("calc").classList.contains("on") || capOpen) return;
   const map = {Enter:"=", "=":"=", Escape:"ac", c:"ac", x:"*", "%":"pct"};
   const k = map[e.key] || e.key;
   if (/^[0-9.+\-*/]$/.test(k) || k==="=" || k==="ac" || k==="pct"){ e.preventDefault(); press(k); }
@@ -489,8 +1192,126 @@ function noZoom(win){
 noZoom(window);
 new MutationObserver(list => { for (const m of list) for (const n of m.addedNodes) if (n.tagName === "IFRAME"){ n.addEventListener("load", () => noZoom(n.contentWindow)); noZoom(n.contentWindow); } })
   .observe(stageEl, {childList:true, subtree:true});       // games that run in their own frame get the same guards
-function unlock(access){ press("ac"); buildGrid(access); go("hub"); }
+function unlock(access){ press("ac"); buildGrid(access); go("hub"); schoolGate(); }
 function lock(){ closeGame(); go("calc"); }
+
+/* ---- Members login (reached by the secret above) ----
+   A private gate for THIS site only. The email and password are checked here on the device,
+   against the two values just below; nothing is ever sent anywhere or saved. To change the
+   login, edit these two values. */
+/* ---- SHA-256 (so the login password is stored only as a hash, not in the clear) ---- */
+function sha256raw(ascii){
+  function rr(v,a){ return (v>>>a)|(v<<(32-a)); }
+  var mp=Math.pow, mw=mp(2,32), i,j, result="";
+  var words=[], bitLen=ascii.length*8;
+  var hash=sha256raw.h=sha256raw.h||[], k=sha256raw.k=sha256raw.k||[], pc=k.length, comp={};
+  for(var cand=2; pc<64; cand++){ if(!comp[cand]){ for(i=0;i<313;i+=cand) comp[i]=cand; hash[pc]=(mp(cand,.5)*mw)|0; k[pc++]=(mp(cand,1/3)*mw)|0; } }
+  ascii+="\x80"; while(ascii.length%64-56) ascii+="\x00";
+  for(i=0;i<ascii.length;i++){ j=ascii.charCodeAt(i); if(j>>8) return; words[i>>2]|=j<<((3-i)%4)*8; }
+  words[words.length]=(bitLen/mw)|0; words[words.length]=bitLen;
+  for(j=0;j<words.length;){
+    var w=words.slice(j, j+=16), oldHash=hash; hash=hash.slice(0,8);
+    for(i=0;i<64;i++){
+      var w15=w[i-15], w2=w[i-2], a=hash[0], e=hash[4];
+      var t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i]
+        +(w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+      var t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+      hash=[(t1+t2)|0].concat(hash); hash[4]=(hash[4]+t1)|0;
+    }
+    for(i=0;i<8;i++) hash[i]=(hash[i]+oldHash[i])|0;
+  }
+  for(i=0;i<8;i++){ for(j=3;j+1;j--){ var b=(hash[i]>>(j*8))&255; result+=((b<16)?0:"")+b.toString(16); } }
+  return result;
+}
+function sha256hex(str){ return sha256raw(unescape(encodeURIComponent(str))); }   // UTF-8 then hash
+
+// To change the password: in the browser console run  sha256hex("new password")  and paste the result here.
+// Email and password are stored only as SHA-256 hashes, so neither is readable in the file.
+// (Password is still "arcade2026".) To change it: run sha256hex("new password") in the console and paste it as passHash.
+const LOGIN = { emailHash: "20f2390104c533d0a31feff965f645b54db0776cd53d9f085dc32048ef307ab7", passHash: "ee6313251b5241794970fdeb8b4ce65e7c98cdd8dd5c44823fe45dc01d846885" };
+let codesReturn = "hub";
+function cfgLoad(){ try { return Object.assign({reminder:true,captcha:true,announce:""}, JSON.parse(localStorage.getItem("arcadeCfg")||"{}")); } catch(e){ return {reminder:true,captcha:true,announce:""}; } }
+let adminCfg = cfgLoad();
+function cfgSave(){ try { localStorage.setItem("arcadeCfg", JSON.stringify(adminCfg)); } catch(e){} }
+function effPassHash(){ try { return localStorage.getItem("arcadePass") || LOGIN.passHash; } catch(e){ return LOGIN.passHash; } }
+function openSecret(){ $("loginEmail").value=""; $("loginPass").value=""; $("loginPass").type="password"; $("loginMsg").textContent=""; if (adminCfg.captcha){ $("loginRobot").style.display=""; mountCaptcha($("loginRobot"), null); } else { $("loginRobot").style.display="none"; $("loginRobot").dataset.ok="1"; } go("secret"); setTimeout(() => { try{ $("loginEmail").focus(); }catch(e){} }, 60); }
+function tryLogin(){
+  if (adminCfg.captcha && !$("loginRobot").dataset.ok){ $("loginMsg").textContent = "Please check the box to confirm you're not a robot."; return; }
+  const em = $("loginEmail").value.trim().toLowerCase(), pw = $("loginPass").value;
+  if (sha256hex(em) === LOGIN.emailHash && sha256hex(pw) === effPassHash()){ $("loginMsg").textContent = ""; buildAdmin(); go("member"); }
+  else { $("loginMsg").textContent = "Wrong email or password."; const c = $("loginCard"); c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake"); }
+}
+$("loginBtn").onclick = tryLogin;
+$("pwEye").onclick = () => { const i = $("loginPass"); i.type = i.type === "password" ? "text" : "password"; };
+$("loginEmail").addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); $("loginPass").focus(); } });
+$("loginPass").addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); tryLogin(); } });
+$("loginBack").onclick = () => go("calc");
+$("memberOut").onclick = () => go("calc");
+
+/* ---- Admin panel (opened by the special login) ---- */
+function adminToast(msg){ const t = document.createElement("div"); t.className = "adToast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => { t.style.transition = "opacity .4s"; t.style.opacity = "0"; }, 1400); setTimeout(() => t.remove(), 1900); }
+function buildAdmin(){
+  const wrap = $("adminWrap"); if (!wrap) return; wrap.innerHTML = "";
+  const mk = (tag, cls, txt, par) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; if (par) par.appendChild(e); return e; };
+  const tool = (icon, title, desc) => { const c = mk("div","atool",null,wrap); mk("div","aico",icon,c); const b = mk("div","abody",null,c); mk("div","atitle",title,b); if (desc) mk("div","adesc",desc,b); return mk("div","actl",null,b); };
+  const btn = (par, txt, cls, fn) => { const b = mk("button","abtn"+(cls?" "+cls:""),txt,par); b.onclick = fn; return b; };
+  btn(tool("\u{1F3AE}","Open the arcade","Jump to the games with everything unlocked."), "Open the games", "go", () => unlock("all"));
+  btn(tool("\u{1F511}","All codes","Every game's unlock code."), "View all codes", "", () => { codesReturn = "member"; showCodes(); });
+  { const c = tool("\u{1F4EC}","Game requests","See what your friends have asked for."); const a = mk("a","abtn","View requests",c); a.href = REQUEST_SHEET_URL; a.target = "_blank"; a.rel = "noopener"; a.style.textDecoration = "none"; }
+  btn(tool("\u{1F4C4}","HTML Maker","Paste HTML and preview it."), "Open HTML Maker", "", () => { const mm = document.getElementById("mkMsg"); if (mm) mm.textContent = ""; go("maker"); });
+  { const c = tool("\u{1F512}","Change password","Sets a new sign-in password on this device, and shows the hash to paste into the file to make it permanent."); const inp = mk("input",null,null,c); inp.type = "text"; inp.placeholder = "New password"; inp.autocapitalize = "off"; inp.autocomplete = "off"; inp.spellcheck = false;
+    btn(c, "Update", "key", () => { const v = inp.value; if (!v){ adminToast("Type a new password first"); return; } const h = sha256hex(v); try { localStorage.setItem("arcadePass", h); } catch(e){} inp.value = ""; let hd = c.querySelector(".ahash"); if (!hd) hd = mk("div","ahash",null,c); hd.textContent = "passHash: " + h; adminToast("Password changed on this device"); }); }
+  { const c = tool("⏰","School-hours reminder","The 8:35 to 3:35 school-day pop-up."); const t = btn(c, adminCfg.reminder?"On":"Off", "atog "+(adminCfg.reminder?"on":"off"), () => { adminCfg.reminder = !adminCfg.reminder; cfgSave(); t.textContent = adminCfg.reminder?"On":"Off"; t.className = "abtn atog "+(adminCfg.reminder?"on":"off"); }); }
+  { const c = tool("\u{1F916}","Robot check","The “I’m not a robot” check on = and on sign-in."); const t = btn(c, adminCfg.captcha?"On":"Off", "atog "+(adminCfg.captcha?"on":"off"), () => { adminCfg.captcha = !adminCfg.captcha; cfgSave(); t.textContent = adminCfg.captcha?"On":"Off"; t.className = "abtn atog "+(adminCfg.captcha?"on":"off"); }); }
+  { const c = tool("\u{1F4E2}","Announcement","A banner shown to players on the games screen."); const inp = mk("input",null,null,c); inp.type = "text"; inp.placeholder = "Message for players"; inp.value = adminCfg.announce || "";
+    btn(c, "Show", "go", () => { adminCfg.announce = inp.value.trim(); cfgSave(); adminToast(adminCfg.announce?"Banner set":"Banner cleared"); });
+    btn(c, "Clear", "", () => { adminCfg.announce = ""; inp.value = ""; cfgSave(); adminToast("Banner cleared"); }); }
+  { const c = tool("\u{1F9F9}","Clear saved data","Wipes game progress and settings on this device."); let armed = false; const b = btn(c, "Clear all saved data", "warn", () => { if (!armed){ armed = true; b.textContent = "Tap again to confirm"; setTimeout(() => { armed = false; b.textContent = "Clear all saved data"; }, 3000); return; } try { localStorage.clear(); } catch(e){} adminCfg = cfgLoad(); b.textContent = "Cleared"; adminToast("All saved data cleared"); }); }
+  { const c = tool("ℹ️","Session info",""); const now = new Date(); let used = 0; try { for (let i=0;i<localStorage.length;i++){ const k = localStorage.key(i); used += (k + localStorage.getItem(k)).length; } } catch(e){}
+    mk("div","ainfo",null,c).innerHTML = "Version " + VERSION + "<br>" + GAMES.length + " games · " + Object.keys(CODES).length + " codes<br>" + now.toLocaleString() + "<br>School hours right now: " + (isSchoolNow()?"yes":"no") + "<br>Saved data: about " + used + " characters"; }
+}
+
+/* ---- "I'm not a robot" check ---- */
+/* Cloudflare Turnstile sitekey. "1x00000000000000000000AA" is Cloudflare's TEST key (always passes) so it
+   works right away. Get your own free sitekey at https://dash.cloudflare.com/?to=/:account/turnstile and
+   paste it here; register your site's address (e.g. yourname.github.io) when you make it. */
+const TURNSTILE_SITEKEY = "0x4AAAAAAGm7Dnzw7xgGmir_";
+function turnstileReady(){ return !!(window.turnstile && window.__tsReady && TURNSTILE_SITEKEY); }
+function mountCaptcha(host, onPass){
+  if (!host) return;
+  if (host._tsid != null && window.turnstile){ try { turnstile.remove(host._tsid); } catch(e){} }
+  host._tsid = null; host.innerHTML = ""; host.dataset.ok = "";
+  // the simple look-alike box (used in this preview, and if the real widget can't load or errors)
+  const fallback = () => {
+    host._tsid = null; host.innerHTML = "";
+    const rc = document.createElement("div"); rc.className = "rcap";
+    rc.innerHTML = `<div class="rbox"><span class="spin"></span><span class="tick">✓</span></div><div class="lbl">I'm not a robot</div><div class="brand"><div class="ic">🤖</div><div>Check</div></div>`;
+    host.appendChild(rc);
+    rc.querySelector(".rbox").addEventListener("click", () => {
+      if (rc.classList.contains("on") || rc.classList.contains("load")) return;
+      rc.classList.add("load");
+      setTimeout(() => { rc.classList.remove("load"); rc.classList.add("on"); host.dataset.ok = "1"; if (onPass) onPass(); }, 650);
+    });
+  };
+  if (turnstileReady()){                                        // the real Cloudflare widget
+    try {
+      host._tsid = turnstile.render(host, { sitekey: TURNSTILE_SITEKEY, theme: "light", action: host.id,
+        callback: () => { host.dataset.ok = "1"; if (onPass) onPass(); },
+        "expired-callback": () => { host.dataset.ok = ""; },
+        "error-callback": () => { host.dataset.ok = ""; fallback(); } });   // wrong domain / load error -> don't get stuck
+      return;
+    } catch(e){ host._tsid = null; host.innerHTML = ""; }
+  }
+  fallback();
+}
+function runEquals(){   // the original job of the = key, run after the check passes
+  if (op===null && Object.prototype.hasOwnProperty.call(CODES, typed)){ unlock(CODES[typed]); return; }
+  if (op!==null) apply("=");
+  fresh = true; typed = ""; show(cur);
+}
+function showCap(cb){ if (!adminCfg.captcha){ if (cb) cb(); return; } capPending = cb; capOpen = true; $("capWrap").classList.add("on"); mountCaptcha($("capRobot"), () => setTimeout(() => { hideCap(); const c = capPending; capPending = null; if (c) c(); }, 350)); }
+function hideCap(){ capOpen = false; $("capWrap").classList.remove("on"); }
+$("capWrap").addEventListener("pointerdown", e => { if (e.target === $("capWrap")){ hideCap(); capPending = null; } });   // tap outside = cancel the =
 function openGame(g){
   $("gameTitle").textContent = g.name;
   go("player");
@@ -509,7 +1330,6 @@ function showCodes(){
   };
   const codes = Object.keys(CODES), shown = new Set();
   head("Everything");
-  row(ADMIN[0]+" then "+ADMIN[1], "Admin: every game + requests, HTML Maker, all codes. Type "+ADMIN[0]+" and press =, then type "+ADMIN[1]+" and press =");
   codes.filter(c => CODES[c]==="all").forEach(c => { row(c, "Every game"); shown.add(c); });
   head("One code per game");
   GAMES.forEach(g => { const c = ownCode(g.id); if (c){ row(c, g.name); shown.add(c); } });
@@ -522,7 +1342,7 @@ function closeFolder(){
   const c = document.querySelector('#grid .card.folder[data-folder="'+was+'"]'); if (c && c.scrollIntoView) c.scrollIntoView({block:"center"});
 }
 document.addEventListener("keydown", e => { if (e.key==="Escape" && hubFolder && $("hub").classList.contains("on")) closeFolder(); });   // Esc: out of the game first, then out of the folder
-$("codesBack").onclick = () => go("hub");
+$("codesBack").onclick = () => go(codesReturn || "hub");
 $("lockBtn").onclick = lock;
 $("backBtn").onclick = () => { closeGame(); go("hub"); };
 document.addEventListener("keydown", e => { if (e.key==="Escape" && $("player").classList.contains("on")){ closeGame(); go("hub"); } });
@@ -537,6 +1357,9 @@ let hubAccess = null, hubFolder = null;
 function buildGrid(access, folder){
   hubAccess = access; hubFolder = folder || null;
   const grid = $("grid"); grid.innerHTML = "";
+  { let ann = document.getElementById("adminAnn");
+    if (adminCfg.announce){ if (!ann){ ann = document.createElement("div"); ann.id="adminAnn"; ann.className="annbar"; $("hub").prepend(ann); } ann.textContent = adminCfg.announce; ann.style.display=""; }
+    else if (ann){ ann.style.display="none"; } }
   const sub = document.querySelector("#hub .sub");
   const mine = GAMES.filter(g => access==="all" || access==="admin" || access.includes(g.id));
   const gameCard = g => {
@@ -17926,6 +18749,79 @@ function picnicPatrol(stage){
   return ()=>{ alive=false; cancelAnimationFrame(raf); try{ if(AC) AC.close(); }catch(e){} window.removeEventListener("keydown",key); window.removeEventListener("resize",resize); root.remove(); };
 }
 
+
+/* ============================================================
+   SCHOOL-HOURS REMINDER
+   On school days, 8:35 AM - 3:35 PM, a window asks the player to confirm they're
+   allowed to use their phone right now (before/after school, lunch or recess).
+   It does NOT show on weekends, holidays, or breaks.
+   >>> EDIT the dates below each year to match Maple School's official calendar. <<<
+   ============================================================ */
+const SCHOOL = {
+  startMin: 8*60 + 35,     // 8:35 AM
+  endMin:   15*60 + 35,    // 3:35 PM
+  yearStart: "2026-08-19", // first day of school (before this date = summer, no reminder)
+  yearEnd:   "2027-06-04", // last day of school (after this = summer)
+  breaks: [                // whole breaks, inclusive  [start, end]  (YYYY-MM-DD)
+    ["2026-11-25", "2026-11-27"],   // Thanksgiving break  (D30 closes the 27th; the 26th is the holiday; add the 25th if your school is off that Wednesday)
+    ["2026-12-21", "2027-01-01"],   // Winter break        (classes resume Jan 4, 2027)
+    ["2027-03-23", "2027-03-27"]    // Spring break        (GUESS - please check the real dates)
+  ],
+  daysOff: [               // single days off not in a break above
+    "2026-09-21"           // District non-attendance day
+  ]
+  // National holidays (New Year's, MLK, Presidents' Day, Memorial Day, July 4,
+  // Labor Day, Thanksgiving + the Friday after, Christmas) are skipped automatically.
+};
+function schTwo(n){ return (n<10?"0":"") + n; }
+function schYmd(d){ return d.getFullYear() + "-" + schTwo(d.getMonth()+1) + "-" + schTwo(d.getDate()); }
+function schNthDow(y,m,dow,n){ const d=new Date(y,m,1); let c=0; for(;;){ if(d.getDay()===dow){ if(++c===n) return new Date(d); } d.setDate(d.getDate()+1); } }
+function schLastDow(y,m,dow){ const d=new Date(y,m+1,0); while(d.getDay()!==dow) d.setDate(d.getDate()-1); return d; }
+function schAutoHoliday(d){
+  const y=d.getFullYear(), s=schYmd(d);
+  const list=[ schYmd(new Date(y,0,1)), schYmd(new Date(y,6,4)), schYmd(new Date(y,11,25)),
+    schYmd(schNthDow(y,8,1,1)),   // Labor Day      (Sep, 1st Mon)
+    schYmd(schNthDow(y,0,1,3)),   // MLK Day        (Jan, 3rd Mon)
+    schYmd(schNthDow(y,1,1,3)),   // Presidents' Day(Feb, 3rd Mon)
+    schYmd(schLastDow(y,4,1)),    // Memorial Day   (May, last Mon)
+    schYmd(schNthDow(y,10,4,4)) ];// Thanksgiving   (Nov, 4th Thu)
+  const fri=schNthDow(y,10,4,4); fri.setDate(fri.getDate()+1); list.push(schYmd(fri));   // day after Thanksgiving
+  return list.indexOf(s) >= 0;
+}
+function isSchoolDay(d){
+  const wd=d.getDay(); if(wd===0 || wd===6) return false;          // weekend
+  const s=schYmd(d);
+  if(s < SCHOOL.yearStart || s > SCHOOL.yearEnd) return false;     // summer / out of year
+  for(const r of SCHOOL.breaks) if(s >= r[0] && s <= r[1]) return false;
+  if(SCHOOL.daysOff.indexOf(s) >= 0) return false;
+  if(schAutoHoliday(d)) return false;
+  return true;
+}
+function isSchoolNow(){
+  const d=new Date(); if(!isSchoolDay(d)) return false;
+  const m=d.getHours()*60 + d.getMinutes();
+  return m >= SCHOOL.startMin && m < SCHOOL.endMin;
+}
+function schAck(){ try { return localStorage.getItem("schoolAck"); } catch(e){ return null; } }
+function showSchoolGate(){
+  if(document.getElementById("schoolWrap")) return;
+  const ov=document.createElement("div"); ov.id="schoolWrap";
+  ov.style.cssText="position:fixed;inset:0;z-index:2147482000;background:rgba(6,10,22,.86);display:flex;align-items:center;justify-content:center;padding:22px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif";
+  const card=document.createElement("div"); card.style.cssText="background:#15223a;border:1px solid #3a4a6a;border-radius:18px;padding:20px 20px 18px;max-width:380px;width:100%;box-shadow:0 22px 60px rgba(0,0,0,.6);text-align:center";
+  card.innerHTML="<div style='font-size:34px'>⏰</div><div style='color:#fff;font-weight:800;font-size:20px;margin:4px 0 10px'>School is in session</div>"+
+    "<p style='color:#c9d3ff;font-size:14.5px;line-height:1.5;margin:0 0 16px'>It’s during school hours right now. This app is only for times your school lets you use your phone — before or after school, lunch, or recess. Using it during class can break your school’s phone rules, and following them is your responsibility. Tap continue only if you’re allowed to use your phone right now.</p>";
+  const ok=document.createElement("button"); ok.textContent="I’m allowed — continue";
+  ok.style.cssText="display:block;width:100%;padding:14px;border:0;border-radius:11px;background:#2f9e44;color:#fff;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer";
+  const bk=document.createElement("button"); bk.textContent="Put it away";
+  bk.style.cssText="display:block;width:100%;padding:12px;margin-top:9px;border:0;border-radius:11px;background:#3a4a6a;color:#fff;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer";
+  card.appendChild(ok); card.appendChild(bk); ov.appendChild(card); document.body.appendChild(ov);
+  ok.addEventListener("click", () => { try { localStorage.setItem("schoolAck", schYmd(new Date())); } catch(e){} hideSchoolGate(); });
+  bk.addEventListener("click", () => { hideSchoolGate(); lock(); });
+}
+function hideSchoolGate(){ const o=document.getElementById("schoolWrap"); if(o) o.remove(); }
+function schoolGate(){ if(!adminCfg.reminder) return; if(!$("calc").classList.contains("on") && isSchoolNow() && schAck() !== schYmd(new Date())) showSchoolGate(); }
+setInterval(() => { if(document.getElementById("schoolWrap")){ if(!isSchoolNow()) hideSchoolGate(); } else { schoolGate(); } }, 20000);
+
 function loadThree(){
   return new Promise((ok,fail)=>{
     if (window.THREE) return ok();
@@ -18222,7 +19118,8 @@ function genChunk(k){
 }
 /* ---------- sleds and the rider ---------- */
 const SLEDS=[{n:"Timber",p:0,d:"The classic wooden sled."},{n:"Cherry Racer",p:150,d:"Turns 12% quicker.",steer:1.12},{n:"Lemon Saucer",p:300,d:"Jumps 20% higher.",jump:1.2},
-             {n:"Big Tube",p:500,d:"Bounces off your first crash each run.",bump:1},{n:"Ice Arrow",p:800,d:"Pulls in crystals from further away.",magnet:3.1},{n:"Gold Rocket",p:1500,d:"Every crystal counts double.",dbl:1}];
+             {n:"Big Tube",p:500,d:"Bounces off your first crash each run.",bump:1},{n:"Ice Arrow",p:800,d:"Pulls in crystals from further away.",magnet:3.1},{n:"Gold Rocket",p:1500,d:"Every crystal counts double.",dbl:1},
+             {n:"Aurora Rocket",p:10000,d:"Much faster, and every crystal counts TRIPLE.",fast:1.4,cryMul:3,admin1:true}];
 function rider(B,yo,zo){ const pk=[.98,.5,.13], pants=[.16,.22,.42], skin=[.96,.8,.66], hat=[.1,.62,.64], red=[.9,.15,.2];
   box(B,0,yo+.34,zo+.1,.2,.27,.15,pk,0,0,.12); box(B,0,yo+.72,zo+.07,.14,.14,.14,skin); box(B,0,yo+.76,zo-.075,.12,.045,.02,[.08,.1,.14]);
   frustum(B,0,yo+.84,yo+.99,zo+.07,.16,.1,6,hat,0,0,true); box(B,0,yo+1.03,zo+.07,.05,.05,.05,SNOW);
@@ -18238,6 +19135,15 @@ function buildSled(i){ const B=MB(), c0=[0,.2,0]; let yo=.19;
   else if(i===2){ yo=.1; frustum(B,0,.03,.14,0,.44,.68,10,[1,.85,.15],0,0,false); frustum(B,0,.14,.18,0,.68,.6,10,[.95,.68,.1],0,0,false);
     const R=ring(0,.03,0,.44,10,0); for(let k=0;k<10;k++) B.tri(R[k],R[(k+1)%10],[0,.03,0],[1,.9,.3],0,[0,-1,0]); const T=ring(0,.045,0,.6,10,0); for(let k=0;k<10;k++) B.tri(T[k],T[(k+1)%10],[0,.045,0],[1,.9,.35],0,[0,-1,0]); }
   else if(i===3){ yo=.2; for(let k=0;k<10;k++){ const a=k*TAU/10; box(B,Math.cos(a)*.5,.17,Math.sin(a)*.5,.17,.17,.17,k%5===0?[.98,.5,.1]:[.13,.15,.22],-a); } }
+  else if(i===6){ const mag=[.9,.2,.78], cy=[.25,.88,.98], dark=[.12,.1,.2]; yo=.2;
+    box(B,0,.17,.05,.3,.12,.78,mag,0,.22);
+    const zf=-.72, ap=[0,.15,-1.6], q=[[-.3,.04,zf],[.3,.04,zf],[.3,.3,zf],[-.3,.3,zf]]; for(let k=0;k<4;k++) B.tri(q[k],q[(k+1)%4],ap,k%2?mag:cy,.25,[0,.17,-.8]);
+    box(B,0,.31,.05,.06,.012,.78,cy,0,.35);
+    for(const sd of [-1,1]) box(B,sd*.25,.03,0,.03,.03,.86,cy,0,.25);
+    for(const sd of [-1,1]) box(B,sd*.33,.28,.58,.02,.14,.22,cy,0,.3);
+    box(B,0,.17,.82,.16,.1,.08,dark);
+    B.tri([-.12,.17,.9],[.12,.17,.9],[0,.17,1.7],[1,.5,.1],1,null);
+    B.tri([0,.07,.9],[0,.27,.9],[0,.17,1.45],[1,.85,.3],1,[5,.17,1]); }
   else { const gold=i===5, hull=gold?[1,.78,.15]:[.55,.8,.98], em=gold?.15:0, run=gold?[.95,.7,.1]:[.76,.79,.84]; yo=.2;
     box(B,0,.17,.05,.29,.13,.72,hull,0,em); const zf=-.67, ap=[0,.15,-1.4], q=[[-.29,.04,zf],[.29,.04,zf],[.29,.3,zf],[-.29,.3,zf]]; for(let k=0;k<4;k++) B.tri(q[k],q[(k+1)%4],ap,k%2?hull:[hull[0]*.85,hull[1]*.85,hull[2]*.9],em,[0,.17,-.8]);
     box(B,0,.305,.05,.06,.01,.72,gold?[.9,.2,.15]:SNOW); for(const sd of [-1,1]) box(B,sd*.24,.03,0,.03,.03,.8,run);
@@ -18250,7 +19156,7 @@ const cryMesh=(()=>{ const B=MB(), n=6, R=ring(0,0,0,.34,n,0), c=[0,0,0]; for(le
 const blobMesh=(()=>{ const B=MB(), R=ring(0,0,0,1,10,0); for(let i=0;i<10;i++){ B.vert([0,0,0],[0,1,0],[.2,.3,.5]); B.vert(R[i],[0,1,0],[.2,.3,.5]); B.vert(R[(i+1)%10],[0,1,0],[.2,.3,.5]); } return B.done(); })();
 
 /* ---------- saved progress, sound ---------- */
-let save={best:0,cry:0,own:[0],sel:0};
+let save={best:0,cry:0,own:[0],sel:0,adm:false};
 try{ const v=JSON.parse(localStorage.getItem("sledrush2")||"null"); if(v&&typeof v==="object") save=Object.assign(save,v); if(!Array.isArray(save.own)||save.own.indexOf(0)<0) save.own=[0]; if(!SLEDS[save.sel]) save.sel=0; }catch(e){}
 const persist=()=>{ try{ localStorage.setItem("sledrush2",JSON.stringify(save)); }catch(e){} };
 let mute=false;
@@ -18313,7 +19219,7 @@ function update(dt){
   S.t+=dt; if(toastT>0){ toastT-=dt; if(toastT<=0) elT.style.opacity=0; }
   const sled=SLEDS[S.sled], s0=S.s;
   if(S.dead){ S.deadT+=dt; S.sp=Math.max(0,S.sp-S.sp*dt*3); S.spin=Math.min(1,S.spin+dt*2.6); S.vx*=1-Math.min(1,dt*4); }
-  else { const tgt=speedAt(S.s); S.sp+=(tgt-S.sp)*Math.min(1,dt*.7);
+  else { const tgt=speedAt(S.s)*(sled.fast||1); S.sp+=(tgt-S.sp)*Math.min(1,dt*.7);
     const dir=S.auto?autopilot():S.dir, icy=zp(S.s,"ice"), vmax=(7+S.sp*.22)*(sled.steer||1);
     S.vx+=(dir*vmax-S.vx)*Math.min(1,dt*lerp(8,3.2,icy)*(S.onG?1:.6)); }
   if(S.inv>0) S.inv-=dt; if(S.camPush) S.camPush*=Math.exp(-dt*1.6); if(S.jumpQ>0) S.jumpQ-=dt; if(S.shake>0) S.shake=Math.max(0,S.shake-dt*2.2);
@@ -18342,7 +19248,7 @@ function update(dt){
       else if(o.t==="log"){ if(dx<o.r+.3){ if(h<o.low) hit(o); else if(!S.ghost){ S.bonus+=20; toast("Log hop  +20"); } } }
       else if(dx<o.r+.42&&h<o.low) hit(o); else if(dx<o.r+1.3&&h<1.4&&!S.ghost){ S.bonus+=15; toast("Close call  +15"); } }
     for(const q of c.cry){ if(q.got||Math.abs(q.s-s1)>1.4+S.sp*dt||Math.abs(q.x-S.x)>(sled.magnet||1.2)) continue; if(q.wy==null) q.wy=groundAt(q.s,q.x)+q.y; if(Math.abs(S.y+.6-q.wy)>1.8) continue;
-      q.got=true; puff(q.x,q.wy,-q.s,9,4,[120,235,255],.3,.5); if(S.ghost) continue; S.cry+=sled.dbl?2:1; S.bonus+=10; S.streak=S.streakT>0?S.streak+1:0; S.streakT=1.2; snd.chime(S.streak); } }
+      q.got=true; puff(q.x,q.wy,-q.s,9,4,[120,235,255],.3,.5); if(S.ghost) continue; S.cry+=sled.cryMul||(sled.dbl?2:1); S.bonus+=10; S.streak=S.streakT>0?S.streak+1:0; S.streakT=1.2; snd.chime(S.streak); } }
   if(S.streakT>0) S.streakT-=dt;
   // carving spray and the tracks we leave
   if(S.onG&&!S.dead&&Math.abs(S.vx)>5&&Math.random()<dt*40) puff(S.x-Math.sign(S.vx)*.3,S.y+.1,-S.s+.5,1,2.5,[255,255,255],.3,.45);
@@ -18454,6 +19360,30 @@ function showHelp(){
   P("Five zones, from Pine Woods to Aurora Night, and it gets faster the further you go.");
   const r=el("div","row",null,c); btn("Back","",r,showTitle);
 }
+function askCode(cb){
+  document.querySelectorAll(".sledCodeOv").forEach(n=>n.remove());
+  let val="";
+  const ov=document.createElement("div"); ov.className="sledCodeOv";
+  ov.style.cssText="position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.74);display:flex;align-items:center;justify-content:center;padding:12px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;touch-action:manipulation";
+  const card=document.createElement("div"); card.style.cssText="background:#15223a;border:1px solid #3a4a6a;border-radius:16px;padding:14px;width:100%;max-width:460px;box-shadow:0 20px 60px rgba(0,0,0,.6)";
+  const ttl=document.createElement("div"); ttl.textContent="Enter code"; ttl.style.cssText="color:#fff;font-weight:800;font-size:17px;text-align:center;margin-bottom:8px"; card.appendChild(ttl);
+  const disp=document.createElement("div"); disp.className="codeDisp"; disp.style.cssText="min-height:26px;padding:10px;border-radius:10px;background:#0b1424;border:1px solid #4a5f8a;color:#fff;font-size:22px;text-align:center;letter-spacing:4px;margin-bottom:10px;word-break:break-all;min-height:46px;box-sizing:border-box"; card.appendChild(disp);
+  const draw=()=>{ disp.textContent=val||"Tap the letters"; disp.style.color=val?"#fff":"#5a6b90"; disp.style.letterSpacing=val?"4px":"0"; };
+  draw();
+  const key=(label,act,grow,bg)=>{ const b=document.createElement("button"); b.type="button"; b.textContent=label; b.className="codeKey";
+    b.style.cssText="flex:"+(grow||"1 1 0")+";min-width:0;height:44px;margin:0;border:0;border-radius:9px;background:"+(bg||"#28344f")+";color:#fff;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none";
+    const run=e=>{ e.preventDefault(); e.stopPropagation(); b.style.filter="brightness(1.4)"; setTimeout(()=>{ b.style.filter=""; },90); act(); };
+    b.addEventListener("pointerdown",run); return b; };
+  const rowDiv=()=>{ const d=document.createElement("div"); d.style.cssText="display:flex;gap:6px;margin-bottom:6px"; return d; };
+  const addLetter=c=>{ if(val.length<16){ val+=c; draw(); } };
+  for(const line of ["qwertyuiop","asdfghjkl","zxcvbnm"]){ const r=rowDiv(); for(const c of line) r.appendChild(key(c,()=>addLetter(c))); if(line==="zxcvbnm") r.appendChild(key("\u232B",()=>{ val=val.slice(0,-1); draw(); },"1.6 1 0","#3a4a6a")); card.appendChild(r); }
+  const act=document.createElement("div"); act.style.cssText="display:flex;gap:8px;margin-top:4px";
+  act.appendChild(key("Clear",()=>{ val=""; draw(); },"1 1 0","#3a4a6a"));
+  act.appendChild(key("Cancel",()=>{ ov.remove(); },"1 1 0","#3a4a6a"));
+  act.appendChild(key("OK",()=>{ const v=val; ov.remove(); cb(v); },"1.3 1 0","#2f9e44"));
+  card.appendChild(act); ov.appendChild(card); document.body.appendChild(ov);
+  ov.addEventListener("pointerdown",e=>{ if(e.target===ov) ov.remove(); });
+}
 function showShop(i){
   S.mode="shop"; hud.style.display="none"; if(!S.ghost||S.dead){ newRun(true); fillChunks(); } S.sled=i;
   ui.innerHTML=""; const s=SLEDS[i], own=save.own.indexOf(i)>=0;
@@ -18462,11 +19392,18 @@ function showShop(i){
   tap(el("div","b nav","◀",bar),()=>showShop((i+SLEDS.length-1)%SLEDS.length));
   const c=el("div","card",null,bar); el("h2",null,s.n,c).style.fontSize="20px"; el("p",null,s.d,c).style.margin="2px 0";
   const r=el("div","row",null,c); r.style.marginTop="6px";
+  const price=(save.adm&&s.admin1)?1:s.p;
   if(own){ if(save.sel===i) btn("✓ Your sled","off",r,()=>{}); else btn("Use this sled","go",r,()=>{ save.sel=i; persist(); showShop(i); }); }
-  else if(save.cry>=s.p) btn("Unlock  ◆ "+s.p,"go",r,()=>{ save.cry-=s.p; save.own.push(i); save.sel=i; persist(); snd.buy(); showShop(i); });
-  else btn("◆ "+s.p+"  ·  need "+(s.p-save.cry)+" more","off",r,()=>{});
+  else if(save.cry>=price) btn("Unlock  ◆ "+fmt(price),"go",r,()=>{ save.cry-=price; save.own.push(i); save.sel=i; persist(); snd.buy(); showShop(i); });
+  else btn("◆ "+fmt(price)+"  ·  need "+fmt(price-save.cry)+" more","off",r,()=>{});
   btn("Back","",r,()=>{ S.sled=save.sel; showTitle(); });
   tap(el("div","b nav","▶",bar),()=>showShop((i+1)%SLEDS.length));
+  // secret: on the Aurora Rocket's page, typing the code "admin" drops its price to 1 crystal
+  if(s.admin1){
+    if(save.adm){ const h=el("div",null,"✓ Admin price active · 1 ◆",ui); h.style.cssText="margin-top:10px;color:#7CFF9E;font-weight:800;font-size:13px"; }
+    else { const cr=el("div",null,null,ui); cr.style.cssText="margin-top:10px;display:flex;justify-content:center";
+      btn("🔑  Enter code","go",cr,()=>askCode(v=>{ if((v||"").trim().toLowerCase()==="admin"){ save.adm=true; persist(); snd.buy(); toast("Admin price unlocked · Aurora Rocket costs 1 ◆",3); showShop(i); } else if(v) toast("That code didn't work",2); })); }
+  }
 }
 function bank(){ if(S.banked||S.ghost) return; S.banked=true; save.cry+=S.cry; const sc=score(); if(sc>save.best) save.best=sc; persist(); }      // crystals and best score are kept however a run ends
 function startRun(){ snd.init(); S.sled=save.sel; newRun(false); fillChunks(); S.mode="play"; ui.innerHTML=""; hud.style.display=""; elT.style.opacity=0; elZ.style.opacity=0; steer.id=null; S.dir=0;
@@ -18493,13 +19430,13 @@ on(window,"pointermove",e=>{ if(e.pointerId!==steer.id) return; const p=pt(e);
   if(steer.kind==="pad") S.dir=padDir(p[0]); else { if(!steer.swiped&&steer.y0-p[1]>38){ steer.swiped=true; jump(); } S.dir=p[0]<vw/2?-1:1; } });
 const release=e=>{ if(e.pointerId===steer.id){ steer.id=null; pad.classList.remove("dn"); S.dir=(keys.r?1:0)-(keys.l?1:0); } };
 on(window,"pointerup",release); on(window,"pointercancel",release);
-on(window,"keydown",e=>{ if(e.ctrlKey||e.metaKey||e.altKey) return; const k=e.key.length===1?e.key.toLowerCase():e.key; if(k==="Escape") return; snd.init();
+on(window,"keydown",e=>{ if(e.ctrlKey||e.metaKey||e.altKey) return; if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName||"")) return; const k=e.key.length===1?e.key.toLowerCase():e.key; if(k==="Escape") return; snd.init();
   if(k==="ArrowLeft"||k==="a"){ keys.l=true; e.preventDefault(); } else if(k==="ArrowRight"||k==="d"){ keys.r=true; e.preventDefault(); }
   else if(k===" "||k==="ArrowUp"||k==="w"||k==="Enter"){ e.preventDefault(); if(e.repeat) return; if(S.mode==="play"&&!S.shown) jump(); else if(S.mode==="title"||(S.mode==="play"&&S.t-S.overAt>.5)) startRun(); }
   else if(k==="p"){ if(S.mode==="pause"){ ui.innerHTML=""; S.mode="play"; lastT=0; } else pause(); }
   else if(k==="m") mute=!mute; else return;
   if(steer.id==null) S.dir=(keys.r?1:0)-(keys.l?1:0); });
-on(window,"keyup",e=>{ const k=e.key.length===1?e.key.toLowerCase():e.key; if(k==="ArrowLeft"||k==="a") keys.l=false; else if(k==="ArrowRight"||k==="d") keys.r=false; else return; if(steer.id==null) S.dir=(keys.r?1:0)-(keys.l?1:0); });
+on(window,"keyup",e=>{ if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName||"")) return; const k=e.key.length===1?e.key.toLowerCase():e.key; if(k==="ArrowLeft"||k==="a") keys.l=false; else if(k==="ArrowRight"||k==="d") keys.r=false; else return; if(steer.id==null) S.dir=(keys.r?1:0)-(keys.l?1:0); });
 on(window,"blur",()=>{ keys.l=keys.r=false; if(steer.id==null) S.dir=0; });
 on(window,"resize",layout);
 on(document,"visibilitychange",()=>{ if(document.hidden) pause(); });
@@ -18518,7 +19455,7 @@ cv.addEventListener("webglcontextlost",e=>{ e.preventDefault(); alive=false; ui.
 layout(); newRun(true); fillChunks(); showTitle(); raf=requestAnimationFrame(frame);
 root._sr={S,get save(){ return save; },startRun,showTitle,showShop,gameOver,fillChunks,update,ZL,chunks,cx,safe,hw,line,speedAt,groundAt,bridgeNo,
   warp(s){ S.s=s; S.x=line(s); S.y=S.gPrev=groundAt(s,S.x); S.vy=0; S.zone=Math.floor(s/ZL); trail.length=0; camY=null; camX=S.x; for(const c of chunks.values()){ freeMesh(c.mesh); freeMesh(c.ground); freeMesh(c.shadow); } chunks.clear(); fillChunks(); }};
-return ()=>{ if(S.mode==="play"||S.mode==="pause") bank(); alive=false; cancelAnimationFrame(raf); for(const f of cleanup) f(); snd.stop(); try{ const x=gl.getExtension("WEBGL_lose_context"); if(x) x.loseContext(); }catch(e){} root.remove(); };
+return ()=>{ document.querySelectorAll(".sledCodeOv").forEach(n=>n.remove()); if(S.mode==="play"||S.mode==="pause") bank(); alive=false; cancelAnimationFrame(raf); for(const f of cleanup) f(); snd.stop(); try{ const x=gl.getExtension("WEBGL_lose_context"); if(x) x.loseContext(); }catch(e){} root.remove(); };
 }
 
 /* =====================================================
